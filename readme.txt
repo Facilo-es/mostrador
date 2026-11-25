@@ -2,7 +2,7 @@
 Contributors: facilo
 Tags: nif, iva, precio por unidad, recargo de equivalencia, españa
 Requires at least: 6.6
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 Requires Plugins: woocommerce
 Stable tag: 1.0.0
