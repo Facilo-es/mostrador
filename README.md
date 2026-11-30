@@ -1,5 +1,7 @@
 # Mostrador para WooCommerce
 
+**Más información:** https://facilo.es/proyectos/mostrador/
+
 **Qué es:** un plugin gratuito de WordPress que deja tu tienda WooCommerce lista para vender en España: NIF en el checkout, botón "Pedido con obligación de pago", "IVA incluido", precio por kilo o litro, alérgenos y los tipos de IVA españoles.\
 **Para quién:** tiendas online en España que venden con WooCommerce, sin necesidad de saber programar.\
 **Cómo se usa:** 1) descarga el zip, 2) súbelo en WordPress y actívalo, 3) sigue el asistente de cinco minutos y mira en **Mostrador → Revisión** qué te falta.
