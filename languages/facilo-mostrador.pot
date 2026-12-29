@@ -2,7 +2,7 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Facilo Mostrador for WooCommerce 1.0.2\n"
+"Project-Id-Version: Facilo Mostrador for WooCommerce 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/facilo-mostrador\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -22,11 +22,6 @@ msgstr ""
 #. Plugin URI of the plugin
 #: facilo-mostrador.php
 msgid "https://facilo.es/proyectos/mostrador/"
-msgstr ""
-
-#. Description of the plugin
-#: facilo-mostrador.php
-msgid "Get your WooCommerce shop ready to sell in Spain: NIF/NIE/CIF at checkout, IVA rates, price per unit, delivery times, product safety, allergens and your conditions in the order email."
 msgstr ""
 
 #. Author of the plugin
@@ -879,10 +874,6 @@ msgstr ""
 msgid "Order tax ID and consent"
 msgstr ""
 
-#: includes/class-privacy.php:182
-msgid "Tax IDs and consents on orders were kept, because WooCommerce is set to keep order data."
-msgstr ""
-
 #: includes/class-productfields.php:37
 msgid "Energy"
 msgstr ""
@@ -1621,12 +1612,326 @@ msgctxt "block description"
 msgid "Manufacturer, EU responsible person, identification and warnings of the current product."
 msgstr ""
 
-#: includes/class-sitecheck.php
-msgid "From 25 January 2027, shops that sell online to consumers in Spain must offer an online withdrawal function (consumer law, article 106 bis). No known withdrawal plugin is active."
-msgstr ""
-
 #. translators: %s: plugin name.
 #: includes/class-sitecheck.php
 #, php-format
 msgid "%s is active. Check that its button shows, and that your withdrawal page says where to find it: Spain asks for both from 25 January 2027."
+msgstr ""
+
+#: facilo-mostrador.php
+msgid "Get your WooCommerce shop ready to sell in Spain: NIF/NIE/CIF at checkout, IVA rates, the online withdrawal button, price per unit, delivery times, product safety, allergens and your conditions in the order email."
+msgstr ""
+
+#: includes/class-admin.php
+msgid "Online withdrawal"
+msgstr ""
+
+#: includes/class-admin.php
+msgid "Customers withdraw in two steps, and you get it all written on the order."
+msgstr ""
+
+#: includes/class-admin.php
+msgid "Let customers withdraw from an order online"
+msgstr ""
+
+#: includes/class-admin.php
+msgid "Adds a page with a short form. The customer gets a receipt by email and you get a record on the order. Nothing is refunded on its own."
+msgstr ""
+
+#: includes/class-admin.php
+msgid "Show the link at the foot of every page"
+msgstr ""
+
+#: includes/class-admin.php
+msgid "Turn it off only if you have put the link in your own menu or footer."
+msgstr ""
+
+#: includes/class-admin.php
+msgid "In Spain it is mandatory from 25 January 2027 for shops selling online to consumers, where the right of withdrawal applies. Products without that right: choose the reason in each product, under Mostrador."
+msgstr ""
+
+#. translators: %s: plugin name.
+#: includes/class-admin.php
+#, php-format
+msgid "%s is active, so this stays off and your shop never shows two buttons."
+msgstr ""
+
+#: includes/class-admin.php
+msgid "See the page"
+msgstr ""
+
+#: includes/class-admin.php
+msgid "Copy this into your withdrawal information page"
+msgstr ""
+
+#: includes/class-admin.php
+msgid "Latest withdrawals"
+msgstr ""
+
+#: includes/class-admin.php
+msgid "Customer"
+msgstr ""
+
+#: includes/class-withdrawal.php
+msgid "The receipt hasn't been sent."
+msgstr ""
+
+#: includes/class-privacy.php
+msgid "When you withdraw from an order online, we store your name, the order, your email and the date and time with the order, and we email you a receipt."
+msgstr ""
+
+#: includes/class-withdrawal.php
+msgid "Withdrawal received"
+msgstr ""
+
+#: includes/class-privacy.php
+msgid "Tax IDs, consents and withdrawals on orders were kept, because WooCommerce is set to keep order data."
+msgstr ""
+
+#: includes/class-productfields.php
+msgid "Normal (14 days)"
+msgstr ""
+
+#: includes/class-productfields.php
+msgid "Choose a reason only if the law leaves this product out. Shoppers see it under the price and in their order."
+msgstr ""
+
+#: includes/class-sitecheck.php
+msgid "From 25 January 2027, shops that sell online to consumers in Spain must offer an online withdrawal function (consumer law, article 106 bis). Turn on Mostrador's in Settings, Emails."
+msgstr ""
+
+#: includes/class-sitecheck.php
+msgid "The button is on, but your withdrawal page doesn't say where to find it, and Spain asks for that too. Copy the text from Settings, Emails."
+msgstr ""
+
+#: includes/class-sitecheck.php
+msgid "Customers can withdraw online from any page of your shop."
+msgstr ""
+
+#: includes/class-withdrawal.php
+msgid "Made to order or personalised"
+msgstr ""
+
+#: includes/class-withdrawal.php
+msgid "Spoils or expires quickly"
+msgstr ""
+
+#: includes/class-withdrawal.php
+msgid "Sealed for health or hygiene"
+msgstr ""
+
+#: includes/class-withdrawal.php
+msgid "Mixed with other goods after delivery"
+msgstr ""
+
+#: includes/class-withdrawal.php
+msgid "Sealed music, video or software"
+msgstr ""
+
+#: includes/class-withdrawal.php
+msgid "Newspapers and magazines"
+msgstr ""
+
+#: includes/class-withdrawal.php
+msgid "Booking for a set date"
+msgstr ""
+
+#. translators: 1: date and time, 2: email address.
+#: includes/class-withdrawal.php
+#, php-format
+msgid "The customer withdrew from this order on %1$s. Receipt address: %2$s. Nothing has been refunded."
+msgstr ""
+
+#. translators: %s: date and time.
+#: includes/class-withdrawal.php
+#, php-format
+msgid "Someone sent a withdrawal for this order on %s from an email that isn't the order's. Check who sent it. You have the details by email and in Mostrador, Settings, Emails."
+msgstr ""
+
+#: includes/class-withdrawal.php
+msgid "No order matches. Look for it by name or email."
+msgstr ""
+
+#: includes/class-withdrawal.php
+msgid "The email isn't the one on the order. Check who sent it first."
+msgstr ""
+
+#: includes/class-withdrawalmail.php
+msgid "The receipt for the customer hasn't gone out. Mostrador will try again, but check your shop's email."
+msgstr ""
+
+#: includes/class-withdrawalmail.php
+msgid "A customer has withdrawn from an order. Nothing has been refunded: you decide the next step."
+msgstr ""
+
+#: includes/class-withdrawalmail.php
+msgid "Open the order"
+msgstr ""
+
+#. translators: %s: order number as the customer typed it.
+#: includes/class-withdrawalmail.php
+#, php-format
+msgid "Withdrawal received: order %s"
+msgstr ""
+
+#: includes/class-withdrawalmail.php
+msgid "The withdrawal receipt couldn't be sent to the customer. Send it yourself, with the date and time of the withdrawal."
+msgstr ""
+
+#: includes/class-withdrawal.php
+msgid "Withdraw from your contract"
+msgstr ""
+
+#: includes/class-withdrawal.php
+msgid "Withdraw from contract here"
+msgstr ""
+
+#. translators: %s: date and time.
+#: includes/class-withdrawal.php
+#, php-format
+msgid "You sent your withdrawal from this order on %s."
+msgstr ""
+
+#: includes/class-withdrawal.php
+msgid "No right of withdrawal: it is made to order or personalised."
+msgstr ""
+
+#: includes/class-withdrawal.php
+msgid "No right of withdrawal: it can spoil or expire quickly."
+msgstr ""
+
+#: includes/class-withdrawal.php
+msgid "You lose the right of withdrawal if you open the seal, for health or hygiene reasons."
+msgstr ""
+
+#: includes/class-withdrawal.php
+msgid "No right of withdrawal: once delivered, it cannot be separated from other goods."
+msgstr ""
+
+#: includes/class-withdrawal.php
+msgid "You lose the right of withdrawal if you open the seal."
+msgstr ""
+
+#: includes/class-withdrawal.php
+msgid "No right of withdrawal: it is a newspaper or magazine."
+msgstr ""
+
+#: includes/class-withdrawal.php
+msgid "No right of withdrawal: it is a booking for a set date."
+msgstr ""
+
+#: includes/class-withdrawal.php
+msgid "No right of withdrawal: it is digital content, and you agreed to receive it straight away."
+msgstr ""
+
+#: includes/class-withdrawalform.php
+msgid "Write your name."
+msgstr ""
+
+#: includes/class-withdrawalform.php
+msgid "Write the order number."
+msgstr ""
+
+#: includes/class-withdrawalform.php
+msgid "Write a valid email address."
+msgstr ""
+
+#. translators: %s: the shop's email address.
+#: includes/class-withdrawalform.php
+#, php-format
+msgid "The form can't take this right now. Write to us at %s and your withdrawal counts just the same."
+msgstr ""
+
+#: includes/class-withdrawalform.php
+msgid "Your name"
+msgstr ""
+
+#: includes/class-withdrawalform.php
+msgid "Order number"
+msgstr ""
+
+#: includes/class-withdrawalform.php
+msgid "It is in your order email. To return only part of the order, add which products."
+msgstr ""
+
+#: includes/class-withdrawalform.php
+msgid "Email for your receipt"
+msgstr ""
+
+#: includes/class-withdrawalform.php
+msgid "Date and time"
+msgstr ""
+
+#: includes/class-withdrawalform.php
+msgid "We have received your withdrawal"
+msgstr ""
+
+#. translators: %s: email address.
+#: includes/class-withdrawalform.php
+#, php-format
+msgid "We have sent the receipt to %s. The shop will write to you about the next steps."
+msgstr ""
+
+#. translators: %s: email address.
+#: includes/class-withdrawalform.php
+#, php-format
+msgid "The receipt for %s has not gone out yet, and we will try again shortly. Save or print this page in the meantime."
+msgstr ""
+
+#: includes/class-withdrawalform.php
+msgid "Check your details and confirm"
+msgstr ""
+
+#: includes/class-withdrawalform.php
+msgid "I withdraw from the contract for this order."
+msgstr ""
+
+#: includes/class-withdrawalform.php
+msgid "Confirm withdrawal"
+msgstr ""
+
+#: includes/class-withdrawalform.php
+msgid "Change the details"
+msgstr ""
+
+#: includes/class-withdrawalform.php
+msgid "Tell us which order you want to withdraw from. You don't need to give a reason."
+msgstr ""
+
+#: includes/class-withdrawalform.php
+msgid "Continue"
+msgstr ""
+
+#. translators: %s: address of the withdrawal page.
+#: includes/class-withdrawalmail.php
+#, php-format
+msgid "You can also exercise your right of withdrawal online at %s. If you use this online function, we will send you an acknowledgement of receipt of the withdrawal on a durable medium (for example, by email) without undue delay, including its content and the date and time it was submitted."
+msgstr ""
+
+#: includes/class-withdrawalmail.php
+msgid "Right of withdrawal"
+msgstr ""
+
+#: includes/class-withdrawalmail.php
+msgid "Name"
+msgstr ""
+
+#: includes/class-withdrawalmail.php
+msgid "Order"
+msgstr ""
+
+#: includes/class-withdrawalmail.php
+msgid "Email"
+msgstr ""
+
+#: includes/class-withdrawalmail.php
+msgid "This is the receipt for your withdrawal. Keep it."
+msgstr ""
+
+#: includes/class-withdrawalmail.php
+msgid "What you sent us:"
+msgstr ""
+
+#: includes/class-withdrawalmail.php
+msgid "The shop will write to you about the next steps."
 msgstr ""

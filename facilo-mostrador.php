@@ -2,8 +2,8 @@
 /**
  * Plugin Name:          Facilo Mostrador for WooCommerce
  * Plugin URI:           https://facilo.es/proyectos/mostrador/
- * Description:          Get your WooCommerce shop ready to sell in Spain: NIF/NIE/CIF at checkout, IVA rates, price per unit, delivery times, product safety, allergens and your conditions in the order email.
- * Version:              1.0.2
+ * Description:          Get your WooCommerce shop ready to sell in Spain: NIF/NIE/CIF at checkout, IVA rates, the online withdrawal button, price per unit, delivery times, product safety, allergens and your conditions in the order email.
+ * Version:              1.1.0
  * Requires at least:    6.6
  * Requires PHP:         7.4
  * Requires Plugins:     woocommerce
@@ -21,12 +21,12 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'MOSTRADOR_VERSION', '1.0.2' );
+define( 'MOSTRADOR_VERSION', '1.1.0' );
 define( 'MOSTRADOR_FILE', __FILE__ );
 define( 'MOSTRADOR_DIR', plugin_dir_path( __FILE__ ) );
 define( 'MOSTRADOR_URL', plugin_dir_url( __FILE__ ) );
 
-foreach ( array( 'i18n', 'settings', 'nifvalidator', 'nif', 'checkout', 'unitprice', 'delivery', 'pricenotes', 'catalog', 'productfields', 'producttabs', 'allergenfilter', 'allergenwidget', 'emails', 'taxrates', 'styles', 'sitecheck', 'privacy', 'admin', 'wizard' ) as $mostrador_file ) {
+foreach ( array( 'i18n', 'settings', 'nifvalidator', 'nif', 'checkout', 'unitprice', 'delivery', 'pricenotes', 'catalog', 'productfields', 'producttabs', 'allergenfilter', 'allergenwidget', 'emails', 'taxrates', 'styles', 'sitecheck', 'withdrawal', 'withdrawalform', 'withdrawalmail', 'privacy', 'admin', 'wizard' ) as $mostrador_file ) {
 	require_once MOSTRADOR_DIR . 'includes/class-' . $mostrador_file . '.php';
 }
 unset( $mostrador_file );
@@ -65,6 +65,7 @@ add_action(
 		Mostrador\Emails::boot();
 		Mostrador\Styles::boot();
 		Mostrador\SiteCheck::boot();
+		Mostrador\Withdrawal::boot();
 		Mostrador\Privacy::boot();
 		if ( is_admin() ) {
 			Mostrador\Admin::boot();

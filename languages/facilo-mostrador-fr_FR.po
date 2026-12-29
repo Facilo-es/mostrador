@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Facilo Mostrador for WooCommerce 1.0.2\n"
+"Project-Id-Version: Facilo Mostrador for WooCommerce 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/facilo-mostrador\n"
 "Last-Translator: Facilo <info@facilo.es>\n"
 "Language-Team: French\n"
@@ -24,11 +24,6 @@ msgstr "Facilo Mostrador for WooCommerce"
 #: mostrador.php
 msgid "https://facilo.es/proyectos/mostrador/"
 msgstr "https://facilo.es/proyectos/mostrador/"
-
-#. Description of the plugin
-#: mostrador.php
-msgid "Get your WooCommerce shop ready to sell in Spain: NIF/NIE/CIF at checkout, IVA rates, price per unit, delivery times, product safety, allergens and your conditions in the order email."
-msgstr "Préparez votre boutique WooCommerce à vendre en Espagne : NIF/NIE/CIF à la caisse, taux d’IVA, prix à l’unité, délais de livraison, sécurité des produits, allergènes et vos conditions dans l’e-mail de commande."
 
 #. Author of the plugin
 #: mostrador.php
@@ -872,10 +867,6 @@ msgstr "Consentement pour contenu numérique"
 msgid "Order tax ID and consent"
 msgstr "Numéro fiscal et consentement de la commande"
 
-#: includes/class-privacy.php:182
-msgid "Tax IDs and consents on orders were kept, because WooCommerce is set to keep order data."
-msgstr "Les numéros fiscaux et les consentements des commandes ont été conservés, car WooCommerce est réglé pour conserver les données des commandes."
-
 #: includes/class-productfields.php:37
 msgid "Energy"
 msgstr "Énergie"
@@ -1622,12 +1613,326 @@ msgid_plural "and %s more"
 msgstr[0] "et %s autre"
 msgstr[1] "et %s autres"
 
-#: includes/class-sitecheck.php
-msgid "From 25 January 2027, shops that sell online to consumers in Spain must offer an online withdrawal function (consumer law, article 106 bis). No known withdrawal plugin is active."
-msgstr "À partir du 25 janvier 2027, les boutiques qui vendent en ligne à des consommateurs en Espagne doivent proposer une fonction de rétractation en ligne (loi espagnole sur la consommation, article 106 bis). Aucune extension de rétractation connue n’est active."
-
 #. translators: %s: plugin name.
 #: includes/class-sitecheck.php
 #, php-format
 msgid "%s is active. Check that its button shows, and that your withdrawal page says where to find it: Spain asks for both from 25 January 2027."
 msgstr "%s est active. Vérifiez que son bouton s’affiche et que votre page de rétractation indique où le trouver : l’Espagne demande les deux à partir du 25 janvier 2027."
+
+#: facilo-mostrador.php
+msgid "Get your WooCommerce shop ready to sell in Spain: NIF/NIE/CIF at checkout, IVA rates, the online withdrawal button, price per unit, delivery times, product safety, allergens and your conditions in the order email."
+msgstr "Préparez votre boutique WooCommerce à vendre en Espagne : NIF/NIE/CIF à la commande, taux d’IVA, le bouton de rétractation en ligne, prix à l’unité, délais de livraison, sécurité des produits, allergènes et vos conditions dans l’e-mail de commande."
+
+#: includes/class-admin.php
+msgid "Online withdrawal"
+msgstr "Rétractation en ligne"
+
+#: includes/class-admin.php
+msgid "Customers withdraw in two steps, and you get it all written on the order."
+msgstr "Vos clients se rétractent en deux étapes, et tout est noté dans la commande."
+
+#: includes/class-admin.php
+msgid "Let customers withdraw from an order online"
+msgstr "Permettre aux clients de se rétracter en ligne"
+
+#: includes/class-admin.php
+msgid "Adds a page with a short form. The customer gets a receipt by email and you get a record on the order. Nothing is refunded on its own."
+msgstr "Ajoute une page avec un court formulaire. Le client reçoit un accusé de réception par e-mail et vous gardez une trace dans la commande. Rien n’est remboursé automatiquement."
+
+#: includes/class-admin.php
+msgid "Show the link at the foot of every page"
+msgstr "Afficher le lien en bas de chaque page"
+
+#: includes/class-admin.php
+msgid "Turn it off only if you have put the link in your own menu or footer."
+msgstr "Désactivez-le seulement si vous avez placé le lien dans votre menu ou votre pied de page."
+
+#: includes/class-admin.php
+msgid "In Spain it is mandatory from 25 January 2027 for shops selling online to consumers, where the right of withdrawal applies. Products without that right: choose the reason in each product, under Mostrador."
+msgstr "En Espagne, c’est obligatoire à partir du 25 janvier 2027 pour les boutiques qui vendent en ligne à des consommateurs, lorsque le droit de rétractation s’applique. Produits sans ce droit : choisissez le motif dans chaque produit, sous Mostrador."
+
+#. translators: %s: plugin name.
+#: includes/class-admin.php
+#, php-format
+msgid "%s is active, so this stays off and your shop never shows two buttons."
+msgstr "%s est actif : cette option reste donc désactivée et votre boutique n’affiche jamais deux boutons."
+
+#: includes/class-admin.php
+msgid "See the page"
+msgstr "Voir la page"
+
+#: includes/class-admin.php
+msgid "Copy this into your withdrawal information page"
+msgstr "Copiez ceci dans votre page d’informations sur la rétractation"
+
+#: includes/class-admin.php
+msgid "Latest withdrawals"
+msgstr "Dernières rétractations"
+
+#: includes/class-admin.php
+msgid "Customer"
+msgstr "Client"
+
+#: includes/class-withdrawal.php
+msgid "The receipt hasn't been sent."
+msgstr "L’accusé de réception n’a pas été envoyé."
+
+#: includes/class-privacy.php
+msgid "When you withdraw from an order online, we store your name, the order, your email and the date and time with the order, and we email you a receipt."
+msgstr "Lorsque vous vous rétractez en ligne, nous conservons avec la commande votre nom, la commande, votre e-mail ainsi que la date et l’heure, et nous vous envoyons un accusé de réception par e-mail."
+
+#: includes/class-withdrawal.php
+msgid "Withdrawal received"
+msgstr "Rétractation reçue"
+
+#: includes/class-privacy.php
+msgid "Tax IDs, consents and withdrawals on orders were kept, because WooCommerce is set to keep order data."
+msgstr "Les numéros fiscaux, les consentements et les rétractations des commandes ont été conservés, car WooCommerce est réglé pour conserver les données des commandes."
+
+#: includes/class-productfields.php
+msgid "Normal (14 days)"
+msgstr "Normal (14 jours)"
+
+#: includes/class-productfields.php
+msgid "Choose a reason only if the law leaves this product out. Shoppers see it under the price and in their order."
+msgstr "Choisissez un motif seulement si la loi exclut ce produit. Vos clients le voient sous le prix et dans leur commande."
+
+#: includes/class-sitecheck.php
+msgid "From 25 January 2027, shops that sell online to consumers in Spain must offer an online withdrawal function (consumer law, article 106 bis). Turn on Mostrador's in Settings, Emails."
+msgstr "À partir du 25 janvier 2027, les boutiques qui vendent en ligne à des consommateurs en Espagne doivent proposer une fonction de rétractation en ligne (loi espagnole sur la consommation, article 106 bis). Activez celle de Mostrador dans Réglages, E-mails."
+
+#: includes/class-sitecheck.php
+msgid "The button is on, but your withdrawal page doesn't say where to find it, and Spain asks for that too. Copy the text from Settings, Emails."
+msgstr "Le bouton est activé, mais votre page sur la rétractation n’indique pas où le trouver, et l’Espagne le demande aussi. Copiez le texte depuis Réglages, E-mails."
+
+#: includes/class-sitecheck.php
+msgid "Customers can withdraw online from any page of your shop."
+msgstr "Vos clients peuvent se rétracter en ligne depuis n’importe quelle page de votre boutique."
+
+#: includes/class-withdrawal.php
+msgid "Made to order or personalised"
+msgstr "Fait sur mesure ou personnalisé"
+
+#: includes/class-withdrawal.php
+msgid "Spoils or expires quickly"
+msgstr "S’abîme ou se périme vite"
+
+#: includes/class-withdrawal.php
+msgid "Sealed for health or hygiene"
+msgstr "Scellé pour des raisons de santé ou d’hygiène"
+
+#: includes/class-withdrawal.php
+msgid "Mixed with other goods after delivery"
+msgstr "Mélangé à d’autres biens après la livraison"
+
+#: includes/class-withdrawal.php
+msgid "Sealed music, video or software"
+msgstr "Musique, vidéo ou logiciel scellé"
+
+#: includes/class-withdrawal.php
+msgid "Newspapers and magazines"
+msgstr "Journaux et magazines"
+
+#: includes/class-withdrawal.php
+msgid "Booking for a set date"
+msgstr "Réservation à une date fixe"
+
+#. translators: 1: date and time, 2: email address.
+#: includes/class-withdrawal.php
+#, php-format
+msgid "The customer withdrew from this order on %1$s. Receipt address: %2$s. Nothing has been refunded."
+msgstr "Le client s’est rétracté de cette commande le %1$s. Adresse de l’accusé de réception : %2$s. Rien n’a été remboursé."
+
+#. translators: %s: date and time.
+#: includes/class-withdrawal.php
+#, php-format
+msgid "Someone sent a withdrawal for this order on %s from an email that isn't the order's. Check who sent it. You have the details by email and in Mostrador, Settings, Emails."
+msgstr "Quelqu’un a envoyé une rétractation pour cette commande le %s depuis un e-mail qui n’est pas celui de la commande. Vérifiez qui l’a envoyée. Vous avez les détails par e-mail et dans Mostrador, Réglages, E-mails."
+
+#: includes/class-withdrawal.php
+msgid "No order matches. Look for it by name or email."
+msgstr "Aucune commande ne correspond. Cherchez-la par nom ou e-mail."
+
+#: includes/class-withdrawal.php
+msgid "The email isn't the one on the order. Check who sent it first."
+msgstr "L’e-mail n’est pas celui de la commande. Vérifiez d’abord qui l’a envoyé."
+
+#: includes/class-withdrawalmail.php
+msgid "The receipt for the customer hasn't gone out. Mostrador will try again, but check your shop's email."
+msgstr "L’accusé de réception du client n’est pas parti. Mostrador va réessayer, mais vérifiez les e-mails de votre boutique."
+
+#: includes/class-withdrawalmail.php
+msgid "A customer has withdrawn from an order. Nothing has been refunded: you decide the next step."
+msgstr "Un client s’est rétracté d’une commande. Rien n’a été remboursé : vous décidez de la suite."
+
+#: includes/class-withdrawalmail.php
+msgid "Open the order"
+msgstr "Ouvrir la commande"
+
+#. translators: %s: order number as the customer typed it.
+#: includes/class-withdrawalmail.php
+#, php-format
+msgid "Withdrawal received: order %s"
+msgstr "Rétractation reçue : commande %s"
+
+#: includes/class-withdrawalmail.php
+msgid "The withdrawal receipt couldn't be sent to the customer. Send it yourself, with the date and time of the withdrawal."
+msgstr "L’accusé de réception de la rétractation n’a pas pu être envoyé au client. Envoyez-le vous-même, avec la date et l’heure de la rétractation."
+
+#: includes/class-withdrawal.php
+msgid "Withdraw from your contract"
+msgstr "Renoncer au contrat"
+
+#: includes/class-withdrawal.php
+msgid "Withdraw from contract here"
+msgstr "Renoncer au contrat ici"
+
+#. translators: %s: date and time.
+#: includes/class-withdrawal.php
+#, php-format
+msgid "You sent your withdrawal from this order on %s."
+msgstr "Vous avez envoyé votre rétractation pour cette commande le %s."
+
+#: includes/class-withdrawal.php
+msgid "No right of withdrawal: it is made to order or personalised."
+msgstr "Pas de droit de rétractation : produit fait sur mesure ou personnalisé."
+
+#: includes/class-withdrawal.php
+msgid "No right of withdrawal: it can spoil or expire quickly."
+msgstr "Pas de droit de rétractation : produit qui peut s’abîmer ou se périmer vite."
+
+#: includes/class-withdrawal.php
+msgid "You lose the right of withdrawal if you open the seal, for health or hygiene reasons."
+msgstr "Si vous ouvrez le scellé, vous perdez le droit de rétractation, pour des raisons de santé ou d’hygiène."
+
+#: includes/class-withdrawal.php
+msgid "No right of withdrawal: once delivered, it cannot be separated from other goods."
+msgstr "Pas de droit de rétractation : une fois livré, il ne peut plus être séparé d’autres biens."
+
+#: includes/class-withdrawal.php
+msgid "You lose the right of withdrawal if you open the seal."
+msgstr "Si vous ouvrez le scellé, vous perdez le droit de rétractation."
+
+#: includes/class-withdrawal.php
+msgid "No right of withdrawal: it is a newspaper or magazine."
+msgstr "Pas de droit de rétractation : c’est un journal ou un magazine."
+
+#: includes/class-withdrawal.php
+msgid "No right of withdrawal: it is a booking for a set date."
+msgstr "Pas de droit de rétractation : c’est une réservation à une date fixe."
+
+#: includes/class-withdrawal.php
+msgid "No right of withdrawal: it is digital content, and you agreed to receive it straight away."
+msgstr "Pas de droit de rétractation : c’est un contenu numérique, et vous avez accepté de le recevoir immédiatement."
+
+#: includes/class-withdrawalform.php
+msgid "Write your name."
+msgstr "Écrivez votre nom."
+
+#: includes/class-withdrawalform.php
+msgid "Write the order number."
+msgstr "Écrivez le numéro de commande."
+
+#: includes/class-withdrawalform.php
+msgid "Write a valid email address."
+msgstr "Écrivez une adresse e-mail valide."
+
+#. translators: %s: the shop's email address.
+#: includes/class-withdrawalform.php
+#, php-format
+msgid "The form can't take this right now. Write to us at %s and your withdrawal counts just the same."
+msgstr "Le formulaire ne peut pas être envoyé pour le moment. Écrivez-nous à %s : votre rétractation compte tout autant."
+
+#: includes/class-withdrawalform.php
+msgid "Your name"
+msgstr "Votre nom"
+
+#: includes/class-withdrawalform.php
+msgid "Order number"
+msgstr "Numéro de commande"
+
+#: includes/class-withdrawalform.php
+msgid "It is in your order email. To return only part of the order, add which products."
+msgstr "Il figure dans l’e-mail de votre commande. Pour ne rendre qu’une partie, ajoutez les produits concernés."
+
+#: includes/class-withdrawalform.php
+msgid "Email for your receipt"
+msgstr "E-mail pour votre accusé de réception"
+
+#: includes/class-withdrawalform.php
+msgid "Date and time"
+msgstr "Date et heure"
+
+#: includes/class-withdrawalform.php
+msgid "We have received your withdrawal"
+msgstr "Nous avons reçu votre rétractation"
+
+#. translators: %s: email address.
+#: includes/class-withdrawalform.php
+#, php-format
+msgid "We have sent the receipt to %s. The shop will write to you about the next steps."
+msgstr "Nous avons envoyé l’accusé de réception à %s. La boutique vous écrira pour la suite."
+
+#. translators: %s: email address.
+#: includes/class-withdrawalform.php
+#, php-format
+msgid "The receipt for %s has not gone out yet, and we will try again shortly. Save or print this page in the meantime."
+msgstr "L’accusé de réception pour %s n’est pas encore parti, nous allons réessayer sous peu. En attendant, enregistrez ou imprimez cette page."
+
+#: includes/class-withdrawalform.php
+msgid "Check your details and confirm"
+msgstr "Vérifiez vos informations et confirmez"
+
+#: includes/class-withdrawalform.php
+msgid "I withdraw from the contract for this order."
+msgstr "Je me rétracte du contrat relatif à cette commande."
+
+#: includes/class-withdrawalform.php
+msgid "Confirm withdrawal"
+msgstr "Confirmer la rétractation"
+
+#: includes/class-withdrawalform.php
+msgid "Change the details"
+msgstr "Modifier les informations"
+
+#: includes/class-withdrawalform.php
+msgid "Tell us which order you want to withdraw from. You don't need to give a reason."
+msgstr "Dites-nous pour quelle commande vous souhaitez vous rétracter. Vous n’avez pas à donner de motif."
+
+#: includes/class-withdrawalform.php
+msgid "Continue"
+msgstr "Continuer"
+
+#. translators: %s: address of the withdrawal page.
+#: includes/class-withdrawalmail.php
+#, php-format
+msgid "You can also exercise your right of withdrawal online at %s. If you use this online function, we will send you an acknowledgement of receipt of the withdrawal on a durable medium (for example, by email) without undue delay, including its content and the date and time it was submitted."
+msgstr "Vous pouvez également exercer votre droit de rétractation en ligne à l’adresse %s. Si vous utilisez cette fonction en ligne, nous vous enverrons sans retard injustifié un accusé de réception de la rétractation sur un support durable (par exemple, par e-mail), comprenant son contenu ainsi que la date et l’heure de son envoi."
+
+#: includes/class-withdrawalmail.php
+msgid "Right of withdrawal"
+msgstr "Droit de rétractation"
+
+#: includes/class-withdrawalmail.php
+msgid "Name"
+msgstr "Nom"
+
+#: includes/class-withdrawalmail.php
+msgid "Order"
+msgstr "Commande"
+
+#: includes/class-withdrawalmail.php
+msgid "Email"
+msgstr "E-mail"
+
+#: includes/class-withdrawalmail.php
+msgid "This is the receipt for your withdrawal. Keep it."
+msgstr "Voici l’accusé de réception de votre rétractation. Conservez-le."
+
+#: includes/class-withdrawalmail.php
+msgid "What you sent us:"
+msgstr "Ce que vous nous avez envoyé :"
+
+#: includes/class-withdrawalmail.php
+msgid "The shop will write to you about the next steps."
+msgstr "La boutique vous écrira pour la suite."

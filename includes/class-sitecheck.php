@@ -174,6 +174,42 @@ class SiteCheck {
 	}
 
 	/**
+	 * The withdrawal button line.
+	 *
+	 * @return array
+	 */
+	private static function withdrawal_check() {
+		$plugin = self::withdrawal_plugin();
+		$url    = Withdrawal::url();
+		$info   = (int) Settings::get( 'withdrawal_page' );
+		$to     = self::settings_url( 'emails' );
+		if ( '' !== $plugin ) {
+			$status = 'ready';
+			$to     = admin_url( 'plugins.php' );
+			/* translators: %s: plugin name. */
+			$line = sprintf( __( '%s is active. Check that its button shows, and that your withdrawal page says where to find it: Spain asks for both from 25 January 2027.', 'facilo-mostrador' ), $plugin );
+		} elseif ( '' === $url ) {
+			$status = 'review';
+			$line   = __( 'From 25 January 2027, shops that sell online to consumers in Spain must offer an online withdrawal function (consumer law, article 106 bis). Turn on Mostrador\'s in Settings, Emails.', 'facilo-mostrador' );
+		} elseif ( self::page_ok( $info ) && false === strpos( (string) get_post_field( 'post_content', $info ), wp_make_link_relative( untrailingslashit( $url ) ) ) ) {
+			$status = 'review';
+			$line   = __( 'The button is on, but your withdrawal page doesn\'t say where to find it, and Spain asks for that too. Copy the text from Settings, Emails.', 'facilo-mostrador' );
+		} else {
+			$status = 'ready';
+			$line   = __( 'Customers can withdraw online from any page of your shop.', 'facilo-mostrador' );
+		}
+		return array(
+			'id'     => 'withdrawal_button',
+			'group'  => 'emails',
+			'title'  => __( 'Withdrawal button', 'facilo-mostrador' ),
+			'status' => $status,
+			'line'   => $line,
+			'button' => 'review' === $status ? __( 'Fix', 'facilo-mostrador' ) : __( 'View', 'facilo-mostrador' ),
+			'url'    => $to,
+		);
+	}
+
+	/**
 	 * Counts that need a query, cached for an hour.
 	 *
 	 * @return array
@@ -432,17 +468,7 @@ class SiteCheck {
 			'count'  => count( $odr ),
 			'items'  => array_values( array_filter( $odr ) ),
 		);
-		$plugin   = self::withdrawal_plugin();
-		$checks[] = array(
-			'id'     => 'withdrawal_button',
-			'group'  => 'emails',
-			'title'  => __( 'Withdrawal button', 'facilo-mostrador' ),
-			'status' => '' !== $plugin ? 'ready' : 'review',
-			/* translators: %s: plugin name. */
-			'line'   => '' !== $plugin ? sprintf( __( '%s is active. Check that its button shows, and that your withdrawal page says where to find it: Spain asks for both from 25 January 2027.', 'facilo-mostrador' ), $plugin ) : __( 'From 25 January 2027, shops that sell online to consumers in Spain must offer an online withdrawal function (consumer law, article 106 bis). No known withdrawal plugin is active.', 'facilo-mostrador' ),
-			'button' => __( 'View', 'facilo-mostrador' ),
-			'url'    => admin_url( 'plugins.php' ),
-		);
+		$checks[] = self::withdrawal_check();
 
 		// Products.
 		$products = admin_url( 'edit.php?post_type=product' );

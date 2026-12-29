@@ -1,0 +1,24 @@
+/* Mostrador withdrawal function: layout only, colours and font come from the theme. */
+.mostrador-withdrawal-bar{clear:both;padding:1em;text-align:center;line-height:1.5}
+/* Storefront's fixed bar on phones would sit on top of the link. */
+@media (max-width:768px){.theme-storefront .mostrador-withdrawal-bar{padding-bottom:6em}}
+.mostrador-withdrawal-bar a{font-weight:600}
+.mostrador-withdrawal-bar a,.mostrador-withdrawal-order a{color:inherit;text-decoration:underline;text-underline-offset:.2em}
+.mostrador-withdrawal-order{margin:1.5em 0}
+.mostrador-withdrawal-order p{margin:0 0 .5em}
+.mostrador-withdrawal{max-width:560px;overflow-wrap:anywhere}
+.mostrador-withdrawal h2{margin-top:0}
+.mostrador-withdrawal-field{margin:0 0 1.25em}
+.mostrador-withdrawal-field label{display:block;font-weight:600;margin:0 0 .35em}
+.mostrador-withdrawal-field input{display:block;width:100%;box-sizing:border-box;min-height:48px;font-size:max(1em,16px)}
+.mostrador-withdrawal-field small{display:block;margin-top:.35em;line-height:1.45}
+.mostrador-withdrawal-error{display:block;margin-top:.35em;font-weight:600}
+.mostrador-withdrawal-field input[aria-invalid=true]{border-width:2px;border-style:solid;border-color:currentColor}
+.mostrador-withdrawal-hp{position:absolute;left:-9999px;margin:0}
+.mostrador-withdrawal-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.75em 1.25em;margin:1.5em 0 0}
+.mostrador-withdrawal-actions .button{min-height:48px}
+.mostrador-withdrawal .mostrador-withdrawal-back{background:none;border:0;padding:.75em 0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
+.mostrador-withdrawal-summary{margin:1em 0;border-top:1px solid var(--mostrador-border,rgba(0,0,0,.15))}
+.mostrador-withdrawal-summary div{display:flex;flex-wrap:wrap;gap:0 1em;padding:.6em 0;border-bottom:1px solid var(--mostrador-border,rgba(0,0,0,.15))}
+.mostrador-withdrawal-summary dt{flex:0 0 11em;margin:0;font-weight:600}
+.mostrador-withdrawal-summary dd{flex:1 1 12em;margin:0}

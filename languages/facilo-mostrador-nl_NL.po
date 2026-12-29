@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Facilo Mostrador for WooCommerce 1.0.2\n"
+"Project-Id-Version: Facilo Mostrador for WooCommerce 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/facilo-mostrador\n"
 "Last-Translator: Facilo <info@facilo.es>\n"
 "Language-Team: Facilo\n"
@@ -23,11 +23,6 @@ msgstr "Facilo Mostrador for WooCommerce"
 #: mostrador.php
 msgid "https://facilo.es/proyectos/mostrador/"
 msgstr "https://facilo.es/proyectos/mostrador/"
-
-#. Description of the plugin
-#: mostrador.php
-msgid "Get your WooCommerce shop ready to sell in Spain: NIF/NIE/CIF at checkout, IVA rates, price per unit, delivery times, product safety, allergens and your conditions in the order email."
-msgstr "Maak je WooCommerce-winkel klaar om in Spanje te verkopen: NIF/NIE/CIF bij het afrekenen, IVA-tarieven, prijs per eenheid, levertijden, productveiligheid, allergenen en jouw voorwaarden in de bestelmail."
 
 #. Author of the plugin
 #: mostrador.php
@@ -871,10 +866,6 @@ msgstr "Toestemming digitale inhoud"
 msgid "Order tax ID and consent"
 msgstr "Belastingnummer en toestemming van de bestelling"
 
-#: includes/class-privacy.php:182
-msgid "Tax IDs and consents on orders were kept, because WooCommerce is set to keep order data."
-msgstr "Belastingnummers en toestemmingen bij bestellingen zijn bewaard, omdat WooCommerce is ingesteld om bestelgegevens te bewaren."
-
 #: includes/class-productfields.php:37
 msgid "Energy"
 msgstr "Energie"
@@ -1621,12 +1612,326 @@ msgid_plural "and %s more"
 msgstr[0] "en nog %s"
 msgstr[1] "en nog %s"
 
-#: includes/class-sitecheck.php
-msgid "From 25 January 2027, shops that sell online to consumers in Spain must offer an online withdrawal function (consumer law, article 106 bis). No known withdrawal plugin is active."
-msgstr "Vanaf 25 januari 2027 moeten winkels die online aan consumenten in Spanje verkopen een online herroepingsfunctie aanbieden (Spaanse consumentenwet, artikel 106 bis). Er is geen bekende herroepingsplugin actief."
-
 #. translators: %s: plugin name.
 #: includes/class-sitecheck.php
 #, php-format
 msgid "%s is active. Check that its button shows, and that your withdrawal page says where to find it: Spain asks for both from 25 January 2027."
 msgstr "%s is actief. Controleer of de knop zichtbaar is en of je herroepingspagina zegt waar die staat: Spanje vraagt beide vanaf 25 januari 2027."
+
+#: facilo-mostrador.php
+msgid "Get your WooCommerce shop ready to sell in Spain: NIF/NIE/CIF at checkout, IVA rates, the online withdrawal button, price per unit, delivery times, product safety, allergens and your conditions in the order email."
+msgstr "Maak je WooCommerce-winkel klaar om in Spanje te verkopen: NIF/NIE/CIF bij het afrekenen, IVA-tarieven, de online herroepingsknop, prijs per eenheid, levertijden, productveiligheid, allergenen en je voorwaarden in de bestelmail."
+
+#: includes/class-admin.php
+msgid "Online withdrawal"
+msgstr "Online herroeping"
+
+#: includes/class-admin.php
+msgid "Customers withdraw in two steps, and you get it all written on the order."
+msgstr "Klanten herroepen in twee stappen en alles staat voor je bij de bestelling."
+
+#: includes/class-admin.php
+msgid "Let customers withdraw from an order online"
+msgstr "Laat klanten een bestelling online herroepen"
+
+#: includes/class-admin.php
+msgid "Adds a page with a short form. The customer gets a receipt by email and you get a record on the order. Nothing is refunded on its own."
+msgstr "Voegt een pagina met een kort formulier toe. De klant krijgt een ontvangstbevestiging per e-mail en jij een notitie bij de bestelling. Er wordt niets automatisch terugbetaald."
+
+#: includes/class-admin.php
+msgid "Show the link at the foot of every page"
+msgstr "Toon de link onderaan elke pagina"
+
+#: includes/class-admin.php
+msgid "Turn it off only if you have put the link in your own menu or footer."
+msgstr "Zet dit alleen uit als je de link in je eigen menu of footer hebt gezet."
+
+#: includes/class-admin.php
+msgid "In Spain it is mandatory from 25 January 2027 for shops selling online to consumers, where the right of withdrawal applies. Products without that right: choose the reason in each product, under Mostrador."
+msgstr "In Spanje is dit vanaf 25 januari 2027 verplicht voor winkels die online aan consumenten verkopen, waar het herroepingsrecht geldt. Producten zonder dat recht: kies de reden bij elk product, onder Mostrador."
+
+#. translators: %s: plugin name.
+#: includes/class-admin.php
+#, php-format
+msgid "%s is active, so this stays off and your shop never shows two buttons."
+msgstr "%s is actief, dus dit blijft uit en je winkel toont nooit twee knoppen."
+
+#: includes/class-admin.php
+msgid "See the page"
+msgstr "Bekijk de pagina"
+
+#: includes/class-admin.php
+msgid "Copy this into your withdrawal information page"
+msgstr "Kopieer dit naar je pagina met informatie over herroeping"
+
+#: includes/class-admin.php
+msgid "Latest withdrawals"
+msgstr "Laatste herroepingen"
+
+#: includes/class-admin.php
+msgid "Customer"
+msgstr "Klant"
+
+#: includes/class-withdrawal.php
+msgid "The receipt hasn't been sent."
+msgstr "De ontvangstbevestiging is niet verstuurd."
+
+#: includes/class-privacy.php
+msgid "When you withdraw from an order online, we store your name, the order, your email and the date and time with the order, and we email you a receipt."
+msgstr "Als je een bestelling online herroept, bewaren we bij de bestelling je naam, de bestelling, je e-mailadres en de datum en tijd, en sturen we je een ontvangstbevestiging per e-mail."
+
+#: includes/class-withdrawal.php
+msgid "Withdrawal received"
+msgstr "Herroeping ontvangen"
+
+#: includes/class-privacy.php
+msgid "Tax IDs, consents and withdrawals on orders were kept, because WooCommerce is set to keep order data."
+msgstr "Belastingnummers, toestemmingen en herroepingen bij bestellingen zijn bewaard, omdat WooCommerce is ingesteld om bestelgegevens te bewaren."
+
+#: includes/class-productfields.php
+msgid "Normal (14 days)"
+msgstr "Normaal (14 dagen)"
+
+#: includes/class-productfields.php
+msgid "Choose a reason only if the law leaves this product out. Shoppers see it under the price and in their order."
+msgstr "Kies alleen een reden als de wet dit product uitsluit. Kopers zien die onder de prijs en bij hun bestelling."
+
+#: includes/class-sitecheck.php
+msgid "From 25 January 2027, shops that sell online to consumers in Spain must offer an online withdrawal function (consumer law, article 106 bis). Turn on Mostrador's in Settings, Emails."
+msgstr "Vanaf 25 januari 2027 moeten winkels die online aan consumenten in Spanje verkopen een online herroepingsfunctie aanbieden (Spaanse consumentenwet, artikel 106 bis). Zet die van Mostrador aan bij Instellingen, E-mails."
+
+#: includes/class-sitecheck.php
+msgid "The button is on, but your withdrawal page doesn't say where to find it, and Spain asks for that too. Copy the text from Settings, Emails."
+msgstr "De knop staat aan, maar je herroepingspagina zegt niet waar die te vinden is, en dat vraagt Spanje ook. Kopieer de tekst uit Instellingen, E-mails."
+
+#: includes/class-sitecheck.php
+msgid "Customers can withdraw online from any page of your shop."
+msgstr "Klanten kunnen vanaf elke pagina van je winkel online herroepen."
+
+#: includes/class-withdrawal.php
+msgid "Made to order or personalised"
+msgstr "Op maat gemaakt of gepersonaliseerd"
+
+#: includes/class-withdrawal.php
+msgid "Spoils or expires quickly"
+msgstr "Bederft of verloopt snel"
+
+#: includes/class-withdrawal.php
+msgid "Sealed for health or hygiene"
+msgstr "Verzegeld om gezondheids- of hygiënische redenen"
+
+#: includes/class-withdrawal.php
+msgid "Mixed with other goods after delivery"
+msgstr "Wordt na levering vermengd met andere goederen"
+
+#: includes/class-withdrawal.php
+msgid "Sealed music, video or software"
+msgstr "Verzegelde muziek, video of software"
+
+#: includes/class-withdrawal.php
+msgid "Newspapers and magazines"
+msgstr "Kranten en tijdschriften"
+
+#: includes/class-withdrawal.php
+msgid "Booking for a set date"
+msgstr "Reservering voor een vaste datum"
+
+#. translators: 1: date and time, 2: email address.
+#: includes/class-withdrawal.php
+#, php-format
+msgid "The customer withdrew from this order on %1$s. Receipt address: %2$s. Nothing has been refunded."
+msgstr "De klant heeft deze bestelling herroepen op %1$s. Adres voor de bevestiging: %2$s. Er is niets terugbetaald."
+
+#. translators: %s: date and time.
+#: includes/class-withdrawal.php
+#, php-format
+msgid "Someone sent a withdrawal for this order on %s from an email that isn't the order's. Check who sent it. You have the details by email and in Mostrador, Settings, Emails."
+msgstr "Iemand heeft op %s een herroeping voor deze bestelling gestuurd vanaf een e-mailadres dat niet bij de bestelling hoort. Controleer wie dit was. Je hebt de gegevens per e-mail en in Mostrador, Instellingen, E-mails."
+
+#: includes/class-withdrawal.php
+msgid "No order matches. Look for it by name or email."
+msgstr "Geen bestelling komt overeen. Zoek op naam of e-mailadres."
+
+#: includes/class-withdrawal.php
+msgid "The email isn't the one on the order. Check who sent it first."
+msgstr "Het e-mailadres is niet dat van de bestelling. Controleer eerst wie dit stuurde."
+
+#: includes/class-withdrawalmail.php
+msgid "The receipt for the customer hasn't gone out. Mostrador will try again, but check your shop's email."
+msgstr "De ontvangstbevestiging voor de klant is niet verstuurd. Mostrador probeert het opnieuw, maar controleer de e-mail van je winkel."
+
+#: includes/class-withdrawalmail.php
+msgid "A customer has withdrawn from an order. Nothing has been refunded: you decide the next step."
+msgstr "Een klant heeft een bestelling herroepen. Er is niets terugbetaald: jij bepaalt de volgende stap."
+
+#: includes/class-withdrawalmail.php
+msgid "Open the order"
+msgstr "Bestelling openen"
+
+#. translators: %s: order number as the customer typed it.
+#: includes/class-withdrawalmail.php
+#, php-format
+msgid "Withdrawal received: order %s"
+msgstr "Herroeping ontvangen: bestelling %s"
+
+#: includes/class-withdrawalmail.php
+msgid "The withdrawal receipt couldn't be sent to the customer. Send it yourself, with the date and time of the withdrawal."
+msgstr "De ontvangstbevestiging van de herroeping kon niet naar de klant worden gestuurd. Stuur die zelf, met datum en tijd van de herroeping."
+
+#: includes/class-withdrawal.php
+msgid "Withdraw from your contract"
+msgstr "Overeenkomst herroepen"
+
+#: includes/class-withdrawal.php
+msgid "Withdraw from contract here"
+msgstr "Overeenkomst hier herroepen"
+
+#. translators: %s: date and time.
+#: includes/class-withdrawal.php
+#, php-format
+msgid "You sent your withdrawal from this order on %s."
+msgstr "Je hebt je herroeping van deze bestelling verstuurd op %s."
+
+#: includes/class-withdrawal.php
+msgid "No right of withdrawal: it is made to order or personalised."
+msgstr "Geen herroepingsrecht: het is op maat gemaakt of gepersonaliseerd."
+
+#: includes/class-withdrawal.php
+msgid "No right of withdrawal: it can spoil or expire quickly."
+msgstr "Geen herroepingsrecht: het kan snel bederven of verlopen."
+
+#: includes/class-withdrawal.php
+msgid "You lose the right of withdrawal if you open the seal, for health or hygiene reasons."
+msgstr "Als je de verzegeling opent, verlies je het herroepingsrecht, om gezondheids- of hygiënische redenen."
+
+#: includes/class-withdrawal.php
+msgid "No right of withdrawal: once delivered, it cannot be separated from other goods."
+msgstr "Geen herroepingsrecht: na levering kan het niet meer van andere goederen worden gescheiden."
+
+#: includes/class-withdrawal.php
+msgid "You lose the right of withdrawal if you open the seal."
+msgstr "Als je de verzegeling opent, verlies je het herroepingsrecht."
+
+#: includes/class-withdrawal.php
+msgid "No right of withdrawal: it is a newspaper or magazine."
+msgstr "Geen herroepingsrecht: het is een krant of tijdschrift."
+
+#: includes/class-withdrawal.php
+msgid "No right of withdrawal: it is a booking for a set date."
+msgstr "Geen herroepingsrecht: het is een reservering voor een vaste datum."
+
+#: includes/class-withdrawal.php
+msgid "No right of withdrawal: it is digital content, and you agreed to receive it straight away."
+msgstr "Geen herroepingsrecht: het is digitale inhoud en je ging akkoord met directe levering."
+
+#: includes/class-withdrawalform.php
+msgid "Write your name."
+msgstr "Vul je naam in."
+
+#: includes/class-withdrawalform.php
+msgid "Write the order number."
+msgstr "Vul het bestelnummer in."
+
+#: includes/class-withdrawalform.php
+msgid "Write a valid email address."
+msgstr "Vul een geldig e-mailadres in."
+
+#. translators: %s: the shop's email address.
+#: includes/class-withdrawalform.php
+#, php-format
+msgid "The form can't take this right now. Write to us at %s and your withdrawal counts just the same."
+msgstr "Het formulier kan nu niet worden verstuurd. Schrijf ons op %s en je herroeping telt net zo goed."
+
+#: includes/class-withdrawalform.php
+msgid "Your name"
+msgstr "Je naam"
+
+#: includes/class-withdrawalform.php
+msgid "Order number"
+msgstr "Bestelnummer"
+
+#: includes/class-withdrawalform.php
+msgid "It is in your order email. To return only part of the order, add which products."
+msgstr "Het staat in je bestelmail. Stuur je maar een deel terug, zet er dan bij welke producten."
+
+#: includes/class-withdrawalform.php
+msgid "Email for your receipt"
+msgstr "E-mailadres voor je ontvangstbevestiging"
+
+#: includes/class-withdrawalform.php
+msgid "Date and time"
+msgstr "Datum en tijd"
+
+#: includes/class-withdrawalform.php
+msgid "We have received your withdrawal"
+msgstr "We hebben je herroeping ontvangen"
+
+#. translators: %s: email address.
+#: includes/class-withdrawalform.php
+#, php-format
+msgid "We have sent the receipt to %s. The shop will write to you about the next steps."
+msgstr "We hebben de ontvangstbevestiging naar %s gestuurd. De winkel schrijft je over de volgende stappen."
+
+#. translators: %s: email address.
+#: includes/class-withdrawalform.php
+#, php-format
+msgid "The receipt for %s has not gone out yet, and we will try again shortly. Save or print this page in the meantime."
+msgstr "De ontvangstbevestiging voor %s is nog niet verstuurd, we proberen het zo opnieuw. Bewaar of print deze pagina intussen."
+
+#: includes/class-withdrawalform.php
+msgid "Check your details and confirm"
+msgstr "Controleer je gegevens en bevestig"
+
+#: includes/class-withdrawalform.php
+msgid "I withdraw from the contract for this order."
+msgstr "Ik herroep de overeenkomst voor deze bestelling."
+
+#: includes/class-withdrawalform.php
+msgid "Confirm withdrawal"
+msgstr "Herroeping bevestigen"
+
+#: includes/class-withdrawalform.php
+msgid "Change the details"
+msgstr "Gegevens wijzigen"
+
+#: includes/class-withdrawalform.php
+msgid "Tell us which order you want to withdraw from. You don't need to give a reason."
+msgstr "Vertel ons welke bestelling je wilt herroepen. Je hoeft geen reden te geven."
+
+#: includes/class-withdrawalform.php
+msgid "Continue"
+msgstr "Doorgaan"
+
+#. translators: %s: address of the withdrawal page.
+#: includes/class-withdrawalmail.php
+#, php-format
+msgid "You can also exercise your right of withdrawal online at %s. If you use this online function, we will send you an acknowledgement of receipt of the withdrawal on a durable medium (for example, by email) without undue delay, including its content and the date and time it was submitted."
+msgstr "U kunt uw herroepingsrecht ook online uitoefenen via %s. Als u deze onlinefunctie gebruikt, sturen wij u zonder onnodige vertraging een ontvangstbevestiging van de herroeping op een duurzame gegevensdrager (bijvoorbeeld per e-mail), met de inhoud en de datum en tijd van indiening."
+
+#: includes/class-withdrawalmail.php
+msgid "Right of withdrawal"
+msgstr "Herroepingsrecht"
+
+#: includes/class-withdrawalmail.php
+msgid "Name"
+msgstr "Naam"
+
+#: includes/class-withdrawalmail.php
+msgid "Order"
+msgstr "Bestelling"
+
+#: includes/class-withdrawalmail.php
+msgid "Email"
+msgstr "E-mail"
+
+#: includes/class-withdrawalmail.php
+msgid "This is the receipt for your withdrawal. Keep it."
+msgstr "Dit is de ontvangstbevestiging van je herroeping. Bewaar deze."
+
+#: includes/class-withdrawalmail.php
+msgid "What you sent us:"
+msgstr "Wat je ons hebt gestuurd:"
+
+#: includes/class-withdrawalmail.php
+msgid "The shop will write to you about the next steps."
+msgstr "De winkel schrijft je over de volgende stappen."

@@ -1,0 +1,12 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mostrador/withdrawal",
+	"title": "Withdrawal form",
+	"category": "woocommerce",
+	"icon": "undo",
+	"description": "The form customers use to withdraw from an order.",
+	"textdomain": "facilo-mostrador",
+	"supports": { "html": false, "align": false, "multiple": false, "spacing": { "margin": true, "padding": true } },
+	"editorScript": "mostrador-blocks"
+}

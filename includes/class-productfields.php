@@ -211,6 +211,16 @@ class ProductFields {
 				'value'       => (string) $product->get_meta( '_mostrador_digital' ),
 			)
 		);
+		woocommerce_wp_select(
+			array(
+				'id'          => Withdrawal::EXCEPTION,
+				'label'       => __( 'Right of withdrawal', 'facilo-mostrador' ),
+				'options'     => array( '' => __( 'Normal (14 days)', 'facilo-mostrador' ) ) + wp_list_pluck( Withdrawal::reasons(), 0 ),
+				'description' => __( 'Choose a reason only if the law leaves this product out. Shoppers see it under the price and in their order.', 'facilo-mostrador' ),
+				'desc_tip'    => true,
+				'value'       => (string) $product->get_meta( Withdrawal::EXCEPTION ),
+			)
+		);
 		echo '</div>';
 
 		if ( Settings::get( 'safety' ) ) {
@@ -457,6 +467,8 @@ class ProductFields {
 		}
 		$kind = (string) self::posted( '_mostrador_digital' );
 		self::set( $product, '_mostrador_digital', in_array( $kind, array( 'digital', 'service' ), true ) ? $kind : '' );
+		$reason = (string) self::posted( Withdrawal::EXCEPTION );
+		self::set( $product, Withdrawal::EXCEPTION, isset( Withdrawal::reasons()[ $reason ] ) ? $reason : '' );
 
 		if ( Settings::get( 'safety' ) ) {
 			$maker = (int) self::posted( 'mostrador_maker' );

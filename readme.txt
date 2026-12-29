@@ -1,24 +1,35 @@
 === Facilo Mostrador for WooCommerce ===
 Contributors: facilo
-Tags: nif, iva, precio por unidad, recargo de equivalencia, españa
+Tags: desistimiento, botón de desistimiento, nif, iva, precio por unidad
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.0.2
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-NIF at checkout, a clear order button, price per kilo, delivery times, product safety and allergens for WooCommerce shops in Spain.
+Botón de desistimiento ("Desistir del contrato aquí"), NIF, IVA, order button and price per kilo for WooCommerce shops in Spain.
 
 == Description ==
 
-Mostrador adds the checkout, pricing, product information and tax settings that shops in Spain need: NIF/NIE/CIF field, order button wording, unit prices, delivery times, GPSR and food information. Its screens are in Spanish because its users are in Spain, and it is translated into German, French, Italian, Portuguese, Dutch and Polish for shops run from elsewhere.
+**From 25 January 2027, shops that sell online to consumers in Spain must offer an online withdrawal function** ("botón de desistimiento", article 106 bis of the consumer law, added by Real Decreto-ley 44/2026). Mostrador adds it with the Spanish wording of that article, "Desistir del contrato aquí" and "Confirmar desistimiento", together with the other things a shop in Spain has to show: NIF/NIE/CIF field, order button wording, unit prices, delivery times, GPSR and food information.
 
 **Sell in Spain without patches.** Mostrador brings together, in one plugin, what a Spanish shop has to show and calculate and WooCommerce doesn't include: your customer's NIF, an order button that makes clear the order must be paid, the price per kilo or per litre, delivery times, product safety and allergens. A wizard gets it ready in five minutes.
 
+= The withdrawal button (botón de desistimiento) =
+
+1. A link, "Desistir del contrato aquí", at the foot of every page and on each order: in the customer's account, on the order received page and in the order email. Guests can use it too, without an account.
+2. A short form that asks only for the name, the order and the email for the confirmation.
+3. A second step where the customer checks the details and presses "Confirmar desistimiento".
+4. An email receipt sent at once, with what the customer wrote, the date and the time.
+5. A record on the order and an email to you. Mostrador never refunds, cancels or changes an order by itself: you decide what comes next.
+
+You can mark the products that have no right of withdrawal, such as made-to-order or perishable goods, and the shopper sees the reason on the product page. If another withdrawal plugin is active, Mostrador's stays off, so your shop never shows two buttons.
+
 = What you gain =
 
+* Returns that start in writing, with the order, date and time on record, instead of loose emails and calls.
 * Customers who ask for an invoice with their NIF, NIE or CIF already typed in and checked, with no mistakes to fix later.
 * An order button with the wording the law asks for ("Pedido con obligación de pago").
 * Clear prices: "IVA incluido", shipping costs and the price per unit next to the price.
@@ -29,8 +40,9 @@ Mostrador adds the checkout, pricing, product information and tax settings that 
 
 = Everything in the free version =
 
+* Online withdrawal function: link, two-step form, email receipt and a record on the order. For guest and customer orders. It also comes as a block and as the shortcode `[mostrador_withdrawal]`.
 * NIF, NIE and CIF field at checkout, checked as the customer types: optional, required, or required for companies. Works with the classic checkout and the block checkout.
-* Order button text: "Pedido con obligación de pago", "Comprar y pagar", "Confirmar y pagar" or your own.
+* Order button text: "Pedido con obligación de pago", "Comprar y pagar", "Confirmar pedido y pagar" or your own.
 * Price per unit (per kilo, litre, metre…) from the product's weight or your own quantity.
 * "IVA incluido" and shipping notes next to the price, on product pages and lists.
 * Delivery time ("plazo de entrega") per product, per variation or for the whole shop, with a separate time for backorders.
@@ -50,9 +62,13 @@ For shops that sell to other businesses or have many products: automatic recargo
 
 Mostrador is a tool: it is not legal or tax advice, and each shop remains responsible for its texts and its taxes. Mostrador issues no invoices, numbers nothing and keeps no invoice records, so keep using your invoicing program or plugin; it will show the NIF and taxes of the order.
 
+= Languages =
+
+In a shop in Spanish, the withdrawal function, the order button, the price notes, the conditions and the withdrawal form show in Spanish from the first minute. The settings screens and the other texts are in English until their translation is ready on WordPress.org.
+
 = Your data =
 
-The NIF is stored only in your shop, with the order and the customer's account, and it can be exported and erased with the WordPress privacy tools. The free version connects to no outside service.
+Withdrawal statements (name, order, email, date and time) are stored only in your shop. They can be exported and erased with the WordPress privacy tools. The NIF is stored only in your shop, with the order and the customer's account, and it can be exported and erased with the WordPress privacy tools. The free version connects to no outside service.
 
 == Installation ==
 
@@ -62,6 +78,30 @@ The NIF is stored only in your shop, with the order and the customer's account, 
 4. Open Mostrador > Shop check to see what's still missing.
 
 == Frequently Asked Questions ==
+
+= How do I turn on the withdrawal button? =
+
+In a new shop, the setup wizard offers it already ticked. If you are updating from an earlier version, go to Mostrador > Settings > Emails and turn it on: it stays off until you do. Mostrador creates the page for you. If you use a cache plugin, clear the cache afterwards.
+
+= What does the link say? =
+
+"Desistir del contrato aquí", and the button of the second step says only "Confirmar desistimiento". Both follow the wording of article 106 bis.
+
+= Does it refund the order? =
+
+No. It records the withdrawal, sends the receipt to the customer and tells you. You accept the return and refund the order as always.
+
+= Can guests use it? =
+
+Yes. They type their name, order number and email. If the details don't match an order, the customer still gets the receipt and you see the statement marked for review.
+
+= What about products with no right of withdrawal? =
+
+Mark them in the product's Mostrador tab and choose the reason. The product page says so. The order link hides only when nothing in the order can be withdrawn from. If a customer sends a withdrawal anyway, it is recorded and you decide.
+
+= I already use another withdrawal plugin =
+
+Mostrador detects the main ones and keeps its own function off.
 
 = Does it create invoices? =
 
@@ -103,8 +143,15 @@ Your settings stay unless you tick "Delete all Mostrador data when uninstalling"
 4. Your conditions in the order email.
 5. The shop check.
 6. Setup wizard, taxes step.
+7. The second step of the withdrawal, with the "Confirmar desistimiento" button.
 
 == Changelog ==
+
+= 1.1.0 =
+* New: online withdrawal function for shops in Spain ("Desistir del contrato aquí"), with a two-step form, an email receipt with date and time, and a record on the order. Works for guests and customers, and never refunds by itself. Updating shops turn it on in Mostrador > Settings > Emails.
+* New: mark products with no right of withdrawal and show the reason on the product page.
+* New: the order email says where the withdrawal function is.
+* Improved: in shops in Spanish, the order button, price notes, conditions and withdrawal form show in Spanish without a language pack.
 
 = 1.0.2 =
 * Fixed: the shop check said Spain had no rule yet on the online withdrawal button. It does: from 25 January 2027, shops that sell online to consumers in Spain must offer one (consumer law, article 106 bis). The check now says so, and asks you to review it when no known withdrawal plugin is active.
@@ -117,6 +164,9 @@ Your settings stay unless you tick "Delete all Mostrador data when uninstalling"
 * First release.
 
 == Upgrade Notice ==
+
+= 1.1.0 =
+Adds the online withdrawal function that shops in Spain need from 25 January 2027. Turn it on in Mostrador > Settings > Emails.
 
 = 1.0.2 =
 The shop check now gives Spain's real rule and date for the online withdrawal button: 25 January 2027.

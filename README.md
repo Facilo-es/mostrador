@@ -2,7 +2,7 @@
 
 **Más información:** https://facilo.es/proyectos/mostrador/
 
-**Qué es:** un plugin gratuito de WordPress que deja tu tienda WooCommerce lista para vender en España: NIF en el checkout, botón "Pedido con obligación de pago", "IVA incluido", precio por kilo o litro, alérgenos y los tipos de IVA españoles.\
+**Qué es:** un plugin gratuito de WordPress que deja tu tienda WooCommerce lista para vender en España: botón de desistimiento ("Desistir del contrato aquí"), NIF en el checkout, botón "Pedido con obligación de pago", "IVA incluido", precio por kilo o litro, alérgenos y los tipos de IVA españoles.\
 **Para quién:** tiendas online en España que venden con WooCommerce, sin necesidad de saber programar.\
 **Cómo se usa:** 1) descarga el zip, 2) súbelo en WordPress y actívalo, 3) sigue el asistente de cinco minutos y mira en **Mostrador → Revisión** qué te falta.
 
@@ -27,6 +27,20 @@ Mostrador no crea facturas ni es asesoría legal o fiscal: sigues usando tu prog
 ![Revisión de la tienda con lo que está listo y lo que falta](docs/5-revision-tienda.png)
 *La revisión te dice qué está listo y qué falta, y el botón "Arreglar" te lleva a corregirlo.*
 
+## Botón de desistimiento para WooCommerce
+
+Desde el 25 de enero de 2027, las tiendas que venden por internet a consumidores en España tienen que ofrecer una función para desistir en línea (artículo 106 bis de la ley de consumidores, añadido por el Real Decreto-ley 44/2026). Mostrador la añade en la versión gratuita:
+
+![Segundo paso del desistimiento con el botón Confirmar desistimiento](docs/6-desistimiento.png)
+
+1. Un enlace, **"Desistir del contrato aquí"**, al pie de todas las páginas y en cada pedido: en la cuenta del cliente, en la página de pedido recibido y en el correo del pedido. También para quien compra sin cuenta.
+2. Un formulario corto: nombre, pedido y email para la confirmación.
+3. Un segundo paso con el botón **"Confirmar desistimiento"**.
+4. Un acuse de recibo por email al momento, con el contenido, la fecha y la hora.
+5. Un registro en el pedido y un aviso para ti. Nunca reembolsa ni cancela nada por su cuenta.
+
+Puedes marcar los productos sin derecho de desistimiento (a medida, perecederos…). Si ya tienes otro plugin de desistimiento activo, Mostrador deja el suyo apagado. Si actualizas desde una versión anterior, actívalo en **Mostrador → Ajustes → Emails**.
+
 ## Lo que gana tu tienda
 
 - **Facturas sin errores:** el cliente escribe su NIF, NIE o CIF en el checkout y se comprueba al momento. Nada que corregir después.
@@ -45,7 +59,7 @@ En español, y también en alemán, francés, italiano, portugués, neerlandés 
 2. En WordPress, ve a **Plugins → Añadir nuevo → Subir plugin**, elige el zip y actívalo. Necesitas WooCommerce activo.
 3. Se abre el asistente: elige dónde está tu tienda, tus impuestos, tu checkout, tus productos y tus correos. Después, **Mostrador → Revisión** te dice qué falta.
 
-**Actualizaciones:** por ahora, cada versión nueva se publica en [Releases](https://github.com/Facilo-es/mostrador/releases) de este repositorio: descarga el zip y súbelo igual que la primera vez; WordPress te ofrece reemplazar la versión instalada. Si instalaste la 1.0.0 desde aquí, su carpeta se llamaba `mostrador`; la nueva se llama `facilo-mostrador`: desactiva la antigua, activa la nueva y borra la antigua. Tus ajustes se quedan. Cuando Mostrador esté publicado en wordpress.org, las actualizaciones llegarán también desde ahí, en **Escritorio → Actualizaciones**.
+**Actualizaciones:** lo más cómodo es instalarlo desde [WordPress.org](https://wordpress.org/plugins/facilo-mostrador/) (**Plugins → Añadir nuevo**, busca "Facilo Mostrador"): las versiones nuevas te llegan en **Escritorio → Actualizaciones**. El zip de aquí es el mismo plugin con las siete traducciones dentro; se actualiza subiendo el zip nuevo de [Releases](https://github.com/Facilo-es/mostrador/releases) igual que la primera vez. Si instalaste la 1.0.0 desde aquí, su carpeta se llamaba `mostrador`; la nueva se llama `facilo-mostrador`: desactiva la antigua, activa la nueva y borra la antigua. Tus ajustes se quedan.
 
 ## Preguntas frecuentes
 

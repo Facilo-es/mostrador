@@ -33,7 +33,7 @@ class PriceNotes {
 	 * @param \WC_Product $product Product.
 	 * @return bool
 	 */
-	private static function is_main( $product ) {
+	public static function is_main( $product ) {
 		if ( ! function_exists( 'is_product' ) || ! is_product() ) {
 			return false;
 		}

@@ -100,3 +100,5 @@
 .mostrador-prices p{color:#50575e}
 .mostrador-notice a{font-weight:600}
 @media (max-width:782px){.mostrador-hero{flex-direction:column;align-items:flex-start}.mostrador-pro{grid-template-columns:minmax(0,1fr)}.mostrador-check{flex-wrap:wrap}.mostrador-form{padding:4px 14px}}
+.mostrador-scroll{overflow-x:auto;max-width:100%;margin:0 0 16px}
+.mostrador-withdrawals td{vertical-align:top;overflow-wrap:anywhere;min-width:110px}

@@ -234,13 +234,14 @@ class Admin {
 	 */
 	public static function modules() {
 		return array(
-			'nif'         => array( __( 'NIF at checkout', 'facilo-mostrador' ), __( 'Business customers get the invoice they need, so they buy from you.', 'facilo-mostrador' ) ),
-			'price_notes' => array( __( 'VAT and shipping under the price', 'facilo-mostrador' ), __( 'Shoppers see the final price, with no surprises at checkout.', 'facilo-mostrador' ) ),
-			'unit_price'  => array( __( 'Price per unit', 'facilo-mostrador' ), __( 'Shoppers compare per kilo or litre and see your good value.', 'facilo-mostrador' ) ),
-			'delivery'    => array( __( 'Delivery time', 'facilo-mostrador' ), __( 'Shoppers know when it arrives, and fewer ask you.', 'facilo-mostrador' ) ),
-			'safety'      => array( __( 'Product safety', 'facilo-mostrador' ), __( 'Manufacturer and warnings on every product, as marketplaces ask.', 'facilo-mostrador' ) ),
-			'food'        => array( __( 'Food information and allergens', 'facilo-mostrador' ), __( 'Shoppers with allergies buy with confidence.', 'facilo-mostrador' ) ),
-			'emails'      => array( __( 'Conditions in the order email', 'facilo-mostrador' ), __( 'Your customer gets your conditions in writing, with no extra work.', 'facilo-mostrador' ) ),
+			'nif'           => array( __( 'NIF at checkout', 'facilo-mostrador' ), __( 'Business customers get the invoice they need, so they buy from you.', 'facilo-mostrador' ) ),
+			'price_notes'   => array( __( 'VAT and shipping under the price', 'facilo-mostrador' ), __( 'Shoppers see the final price, with no surprises at checkout.', 'facilo-mostrador' ) ),
+			'unit_price'    => array( __( 'Price per unit', 'facilo-mostrador' ), __( 'Shoppers compare per kilo or litre and see your good value.', 'facilo-mostrador' ) ),
+			'delivery'      => array( __( 'Delivery time', 'facilo-mostrador' ), __( 'Shoppers know when it arrives, and fewer ask you.', 'facilo-mostrador' ) ),
+			'safety'        => array( __( 'Product safety', 'facilo-mostrador' ), __( 'Manufacturer and warnings on every product, as marketplaces ask.', 'facilo-mostrador' ) ),
+			'food'          => array( __( 'Food information and allergens', 'facilo-mostrador' ), __( 'Shoppers with allergies buy with confidence.', 'facilo-mostrador' ) ),
+			'emails'        => array( __( 'Conditions in the order email', 'facilo-mostrador' ), __( 'Your customer gets your conditions in writing, with no extra work.', 'facilo-mostrador' ) ),
+			'withdrawal_fn' => array( __( 'Online withdrawal', 'facilo-mostrador' ), __( 'Customers withdraw in two steps, and you get it all written on the order.', 'facilo-mostrador' ) ),
 		);
 	}
 
@@ -253,6 +254,9 @@ class Admin {
 	private static function module_on( $key ) {
 		if ( 'nif' === $key ) {
 			return 'off' !== Settings::get( 'nif_mode' );
+		}
+		if ( 'withdrawal_fn' === $key ) {
+			return '' !== Withdrawal::url();
 		}
 		return (bool) Settings::get( $key );
 	}
@@ -667,6 +671,44 @@ class Admin {
 		self::toggle( 'email_annex', __( 'Withdrawal form', 'facilo-mostrador' ), __( 'The model form from the law, with your shop\'s name, address and email.', 'facilo-mostrador' ) );
 		self::toggle( 'email_first_only', __( 'Only in the first email of each order', 'facilo-mostrador' ) );
 		echo '</div>';
+		self::withdrawal_fields();
+	}
+
+	/**
+	 * The online withdrawal section of the emails tab.
+	 */
+	private static function withdrawal_fields() {
+		$other = SiteCheck::withdrawal_plugin();
+		$url   = Withdrawal::url();
+		self::field( __( 'Online withdrawal', 'facilo-mostrador' ) );
+		self::toggle( 'withdrawal_fn', __( 'Let customers withdraw from an order online', 'facilo-mostrador' ), __( 'Adds a page with a short form. The customer gets a receipt by email and you get a record on the order. Nothing is refunded on its own.', 'facilo-mostrador' ) );
+		self::toggle( 'withdrawal_bar', __( 'Show the link at the foot of every page', 'facilo-mostrador' ), __( 'Turn it off only if you have put the link in your own menu or footer.', 'facilo-mostrador' ) );
+		self::help( __( 'In Spain it is mandatory from 25 January 2027 for shops selling online to consumers, where the right of withdrawal applies. Products without that right: choose the reason in each product, under Mostrador.', 'facilo-mostrador' ) );
+		if ( '' !== $other ) {
+			/* translators: %s: plugin name. */
+			self::help( sprintf( __( '%s is active, so this stays off and your shop never shows two buttons.', 'facilo-mostrador' ), $other ) );
+		}
+		if ( '' !== $url ) {
+			echo '<p><a href="' . esc_url( $url ) . '" target="_blank" rel="noopener">' . esc_html__( 'See the page', 'facilo-mostrador' ) . '</a></p>';
+			echo '<p><label class="mostrador-label" for="mostrador-withdrawal-text">' . esc_html__( 'Copy this into your withdrawal information page', 'facilo-mostrador' ) . '</label>';
+			echo '<textarea id="mostrador-withdrawal-text" class="large-text" rows="4" readonly>' . esc_textarea( sprintf( WithdrawalMail::sentence(), $url ) ) . '</textarea></p>';
+		}
+		$latest = Withdrawal::latest( 10 );
+		if ( $latest ) {
+			echo '<h3>' . esc_html__( 'Latest withdrawals', 'facilo-mostrador' ) . '</h3><div class="mostrador-scroll"><table class="widefat striped mostrador-withdrawals"><thead><tr><th scope="col">' . esc_html__( 'Date and time', 'facilo-mostrador' ) . '</th><th scope="col">' . esc_html__( 'Order', 'facilo-mostrador' ) . '</th><th scope="col">' . esc_html__( 'Customer', 'facilo-mostrador' ) . '</th></tr></thead><tbody>';
+			foreach ( $latest as $s ) {
+				$order = $s['order_id'] ? wc_get_order( $s['order_id'] ) : null;
+				$notes = array_filter( array( Withdrawal::warning( $s ), $s['receipt'] ? '' : __( 'The receipt hasn\'t been sent.', 'facilo-mostrador' ) ) );
+				echo '<tr><td>' . esc_html( Withdrawal::when( $s['time'] ) ) . '</td><td>';
+				echo $order ? '<a href="' . esc_url( $order->get_edit_order_url() ) . '">' . esc_html( $s['order'] ) . '</a>' : esc_html( $s['order'] );
+				foreach ( $notes as $note ) {
+					echo '<br><em>' . esc_html( $note ) . '</em>';
+				}
+				echo '</td><td>' . esc_html( $s['name'] ) . '<br>' . esc_html( $s['email'] ) . '</td></tr>';
+			}
+			echo '</tbody></table></div>';
+		}
+		echo '</div>';
 	}
 
 	/**
@@ -716,6 +758,9 @@ class Admin {
 			update_option( 'mostrador_delivery_times', array_slice( $lines, 0, 20 ), false );
 		}
 		Settings::update( self::sanitize( (array) $raw ) );
+		if ( 'emails' === $tab && Withdrawal::enabled() ) {
+			Withdrawal::ensure();
+		}
 		SiteCheck::flush();
 		delete_transient( self::BADGE );
 		wp_safe_redirect( admin_url( 'admin.php?page=mostrador-ajustes&tab=' . $tab . '&saved=1' ) );
@@ -730,7 +775,7 @@ class Admin {
 	 */
 	public static function sanitize( array $raw ) {
 		$out   = array();
-		$bools = array( 'nif_eu', 'terms_text', 'digital_tick', 'price_notes', 'price_notes_lists', 'unit_price', 'delivery', 'safety', 'safety_short', 'food', 'allergen_icons', 'emails', 'email_annex', 'email_first_only', 'delete_on_uninstall' );
+		$bools = array( 'nif_eu', 'terms_text', 'digital_tick', 'price_notes', 'price_notes_lists', 'unit_price', 'delivery', 'safety', 'safety_short', 'food', 'allergen_icons', 'emails', 'email_annex', 'email_first_only', 'withdrawal_fn', 'withdrawal_bar', 'delete_on_uninstall' );
 		foreach ( $raw as $key => $value ) {
 			$key = sanitize_key( $key );
 			if ( in_array( $key, $bools, true ) ) {

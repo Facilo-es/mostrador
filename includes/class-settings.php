@@ -61,6 +61,8 @@ class Settings {
 			'email_annex'         => 1,
 			'email_first_only'    => 1,
 			'withdrawal_page'     => 0,
+			'withdrawal_fn'       => 0,
+			'withdrawal_bar'      => 1,
 			'style'               => 'sobrio',
 			'delete_on_uninstall' => 0,
 			'installed_at'        => 0,

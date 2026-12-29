@@ -163,6 +163,7 @@ class Wizard {
 				'post_type'      => 'page',
 				'post_status'    => 'publish',
 				's'              => $words[0],
+				'post__not_in'   => array( (int) get_option( Withdrawal::PAGE ) ), // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_post__not_in -- one page.
 				'posts_per_page' => 1,
 				'fields'         => 'ids',
 				'no_found_rows'  => true,
@@ -417,6 +418,9 @@ class Wizard {
 			echo '<label class="sw"><span>' . esc_html( $title ) . '</span><input type="checkbox" role="switch" name="pages[]" value="' . esc_attr( (string) $id ) . '"' . checked( ! $chosen || in_array( (int) $id, $chosen, true ), true, false ) . '></label>';
 		}
 		self::sw( 'm[email_annex]', __( 'Withdrawal form', 'facilo-mostrador' ), (bool) Settings::get( 'email_annex' ) );
+		if ( '' === SiteCheck::withdrawal_plugin() ) {
+			self::sw( 'm[withdrawal_fn]', __( 'Let customers withdraw from an order online', 'facilo-mostrador' ), ! Settings::get( 'wizard_done' ) || Settings::get( 'withdrawal_fn' ) );
+		}
 		if ( ! $pages ) {
 			echo '<div class="nota">' . esc_html__( 'You don\'t have purchase conditions or withdrawal pages yet. The shop check will remind you.', 'facilo-mostrador' ) . '</div>';
 		}
@@ -477,6 +481,9 @@ class Wizard {
 		if ( Settings::get( 'emails' ) && ( Emails::pages() || Settings::get( 'email_annex' ) ) ) {
 			$list[] = __( 'Your conditions in the order email', 'facilo-mostrador' );
 		}
+		if ( '' !== Withdrawal::url() ) {
+			$list[] = __( 'Online withdrawal', 'facilo-mostrador' );
+		}
 		return $list;
 	}
 
@@ -506,7 +513,7 @@ class Wizard {
 			0 => array( 'region' ),
 			2 => array( 'nif_mode', 'button', 'button_custom', 'terms_text' ),
 			3 => array( 'unit_price', 'delivery', 'safety', 'food', 'delivery_default' ),
-			4 => array( 'email_annex' ),
+			4 => array( 'email_annex', 'withdrawal_fn' ),
 			5 => array( 'style' ),
 		);
 		$changes = array( 'wizard_done' => 1 );
@@ -548,6 +555,9 @@ class Wizard {
 				$email['emails'] = 0;
 			}
 			Settings::update( $email );
+			if ( Withdrawal::enabled() ) {
+				Withdrawal::ensure();
+			}
 		}
 
 		SiteCheck::flush();
