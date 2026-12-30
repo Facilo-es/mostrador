@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Facilo Mostrador for WooCommerce 1.1.0\n"
+"Project-Id-Version: Facilo Mostrador for WooCommerce 1.1.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/facilo-mostrador\n"
 "Last-Translator: Facilo <info@facilo.es>\n"
 "Language-Team: Facilo\n"
@@ -15,22 +15,22 @@ msgstr ""
 "X-Domain: facilo-mostrador\n"
 
 #. Plugin Name of the plugin
-#: mostrador.php
+#: facilo-mostrador.php
 msgid "Facilo Mostrador for WooCommerce"
 msgstr "Facilo Mostrador for WooCommerce"
 
 #. Plugin URI of the plugin
-#: mostrador.php
+#: facilo-mostrador.php
 msgid "https://facilo.es/proyectos/mostrador/"
 msgstr "https://facilo.es/proyectos/mostrador/"
 
 #. Author of the plugin
-#: mostrador.php
+#: facilo-mostrador.php
 msgid "Facilo"
 msgstr "Facilo"
 
 #. Author URI of the plugin
-#: mostrador.php
+#: facilo-mostrador.php
 msgid "https://facilo.es"
 msgstr "https://facilo.es"
 
@@ -159,8 +159,8 @@ msgstr "Guardado."
 
 #: includes/class-admin.php:237
 #: includes/class-admin.php:566
-#: includes/class-wizard.php:378
-#: includes/class-wizard.php:457
+#: includes/class-wizard.php:377
+#: includes/class-wizard.php:456
 msgid "NIF at checkout"
 msgstr "NIF en el pago"
 
@@ -169,7 +169,7 @@ msgid "Business customers get the invoice they need, so they buy from you."
 msgstr "Tus clientes con empresa reciben los datos que necesitan para su factura, y por eso te compran."
 
 #: includes/class-admin.php:238
-#: includes/class-wizard.php:462
+#: includes/class-wizard.php:461
 msgid "VAT and shipping under the price"
 msgstr "IVA y envío bajo el precio"
 
@@ -181,7 +181,7 @@ msgstr "Quien compra ve el precio final, sin sorpresas al pagar."
 #: includes/class-admin.php:612
 #: includes/class-productfields.php:140
 #: includes/class-unitprice.php:244
-#: includes/class-wizard.php:465
+#: includes/class-wizard.php:464
 msgid "Price per unit"
 msgstr "Precio por unidad"
 
@@ -197,8 +197,8 @@ msgstr "Tus clientes comparan por kilo o por litro y ven lo bien que les sale tu
 #: includes/class-productfields.php:586
 #: includes/class-sitecheck.php:444
 #: includes/class-sitecheck.php:452
-#: includes/class-wizard.php:400
-#: includes/class-wizard.php:470
+#: includes/class-wizard.php:399
+#: includes/class-wizard.php:469
 msgid "Delivery time"
 msgstr "Plazo de entrega"
 
@@ -211,7 +211,7 @@ msgstr "Tus clientes saben cuándo llega su pedido y te preguntan menos."
 #: includes/class-productfields.php:255
 #: includes/class-producttabs.php:130
 #: includes/class-producttabs.php:243
-#: includes/class-wizard.php:473
+#: includes/class-wizard.php:472
 msgid "Product safety"
 msgstr "Seguridad del producto"
 
@@ -221,8 +221,8 @@ msgstr "Fabricante y advertencias en cada producto, como piden los marketplaces.
 
 #: includes/class-admin.php:242
 #: includes/class-admin.php:634
-#: includes/class-wizard.php:402
-#: includes/class-wizard.php:476
+#: includes/class-wizard.php:401
+#: includes/class-wizard.php:475
 msgid "Food information and allergens"
 msgstr "Información alimentaria y alérgenos"
 
@@ -232,7 +232,7 @@ msgstr "Quien tiene alergias compra con confianza."
 
 #: includes/class-admin.php:243
 msgid "Conditions in the order email"
-msgstr "Condiciones en el email del pedido"
+msgstr "Condiciones en el correo electrónico del pedido"
 
 #: includes/class-admin.php:243
 msgid "Your customer gets your conditions in writing, with no extra work."
@@ -244,12 +244,12 @@ msgstr "Tu tienda, lista para vender en España"
 
 #: includes/class-admin.php:274
 #: includes/class-wizard.php:255
-#: includes/class-wizard.php:306
+#: includes/class-wizard.php:305
 msgid "Get your shop ready to sell in Spain"
 msgstr "Prepara tu tienda para vender en España"
 
 #: includes/class-admin.php:275
-#: includes/class-wizard.php:307
+#: includes/class-wizard.php:306
 msgid "In five minutes you set up taxes, checkout and your product information. You can skip any step and change it later."
 msgstr "En cinco minutos dejas listos los impuestos, el pago y la información de tus productos. Puedes saltarte cualquier paso y cambiarlo después."
 
@@ -277,7 +277,7 @@ msgid "%1$d of %2$d ready."
 msgstr "%1$d de %2$d listas."
 
 #: includes/class-admin.php:291
-#: includes/class-wizard.php:492
+#: includes/class-wizard.php:491
 msgid "See the check"
 msgstr "Ver la revisión"
 
@@ -320,6 +320,14 @@ msgstr "Esto es una revisión técnica, no asesoramiento legal. Te ayuda a ver q
 msgid "View"
 msgstr "Ver"
 
+#. translators: %s: number of other products or pages.
+#: includes/class-admin.php:385
+#, php-format
+msgid "and %s more"
+msgid_plural "and %s more"
+msgstr[0] "y %s más"
+msgstr[1] "y %s más"
+
 #: includes/class-admin.php:397
 msgid "Shop"
 msgstr "Tienda"
@@ -337,7 +345,7 @@ msgstr "Productos"
 #: includes/class-admin.php:400
 #: includes/class-sitecheck.php:71
 msgid "Emails"
-msgstr "Emails"
+msgstr "Correos"
 
 #: includes/class-admin.php:401
 #: includes/class-wizard.php:234
@@ -389,9 +397,9 @@ msgstr "¿Dónde está tu tienda?"
 #. translators: 1: territory, 2: IGIC or IPSI.
 #: includes/class-admin.php:552
 #: includes/class-sitecheck.php:318
-#: includes/class-wizard.php:291
-#: includes/class-wizard.php:293
-#: includes/class-wizard.php:295
+#: includes/class-wizard.php:290
+#: includes/class-wizard.php:292
+#: includes/class-wizard.php:294
 #, php-format
 msgid "In %1$s, %2$s applies, not VAT. Mostrador doesn't create those rates, but everything else works the same."
 msgstr "En %1$s se aplica %2$s, no IVA. Mostrador no crea esos tipos, pero todo lo demás funciona igual."
@@ -414,25 +422,25 @@ msgstr "Pedirlo también a clientes de otros países de la UE"
 
 #: includes/class-admin.php:568
 msgid "The field becomes \"NIF / VAT\". Numbers from other countries get a format check."
-msgstr "El campo pasa a llamarse \"NIF / VAT\". Los números de otros países solo se comprueban en cuanto al formato."
+msgstr "El campo pasa a llamarse «NIF / VAT». Los números de otros países solo se comprueban en cuanto al formato."
 
 #: includes/class-admin.php:570
-#: includes/class-wizard.php:380
+#: includes/class-wizard.php:379
 msgid "Another plugin already adds a NIF field, so Mostrador doesn't add a second one."
 msgstr "Otro plugin ya añade un campo de NIF, así que Mostrador no añade un segundo."
 
 #: includes/class-admin.php:574
-#: includes/class-wizard.php:384
+#: includes/class-wizard.php:383
 msgid "Order button text"
 msgstr "Texto del botón de compra"
 
 #: includes/class-admin.php:576
-#: includes/class-wizard.php:386
+#: includes/class-wizard.php:385
 msgid "Other"
 msgstr "Otro"
 
 #: includes/class-admin.php:578
-#: includes/class-wizard.php:388
+#: includes/class-wizard.php:387
 msgid "Your text"
 msgstr "Tu texto"
 
@@ -443,7 +451,7 @@ msgid "The order button doesn't say that the order means paying."
 msgstr "El botón del pedido no deja claro que el pedido obliga a pagar."
 
 #: includes/class-admin.php:582
-#: includes/class-wizard.php:391
+#: includes/class-wizard.php:390
 msgid "The law asks for a button that makes clear the order means paying (art. 98.2 of the Spanish consumer protection law)."
 msgstr "La ley pide que el botón deje claro que el pedido obliga a pagar (art. 98.2 de la Ley General para la Defensa de los Consumidores)."
 
@@ -452,7 +460,7 @@ msgid "Checkout ticks"
 msgstr "Casillas en el pago"
 
 #: includes/class-admin.php:586
-#: includes/class-wizard.php:390
+#: includes/class-wizard.php:389
 msgid "Terms tick names your purchase conditions and withdrawal policy"
 msgstr "La casilla de aceptación nombra tus condiciones de compra y tu política de desistimiento"
 
@@ -474,7 +482,7 @@ msgstr "Nota de IVA y envío"
 
 #: includes/class-admin.php:596
 msgid "\"VAT included · Shipping not included\", or \"Free shipping\"."
-msgstr "\"IVA incluido · Envío no incluido\", o \"Envío gratis\"."
+msgstr "«IVA incluido · Envío no incluido», o «Envío gratis»."
 
 #: includes/class-admin.php:597
 msgid "Also in product lists"
@@ -489,7 +497,7 @@ msgid "Shipping classes that ship free"
 msgstr "Clases de envío con envío gratis"
 
 #: includes/class-admin.php:613
-#: includes/class-wizard.php:399
+#: includes/class-wizard.php:398
 msgid "Price per unit (per kilo, litre, metre…)"
 msgstr "Precio por unidad (por kilo, litro, metro…)"
 
@@ -502,7 +510,7 @@ msgid "Your delivery times, one per line"
 msgstr "Tus plazos de entrega, uno por línea"
 
 #: includes/class-admin.php:620
-#: includes/class-wizard.php:403
+#: includes/class-wizard.php:402
 msgid "Usual delivery time"
 msgstr "Plazo de entrega habitual"
 
@@ -515,7 +523,7 @@ msgid "2-3 weeks"
 msgstr "2-3 semanas"
 
 #: includes/class-admin.php:629
-#: includes/class-wizard.php:401
+#: includes/class-wizard.php:400
 msgid "Product safety (manufacturer and warnings)"
 msgstr "Seguridad del producto (fabricante y advertencias)"
 
@@ -534,14 +542,14 @@ msgstr "Iconos de alérgenos"
 #: includes/class-admin.php:643
 #: includes/class-wizard.php:233
 msgid "Order emails"
-msgstr "Emails del pedido"
+msgstr "Correos del pedido"
 
 #: includes/class-admin.php:644
 msgid "Add your conditions to the order email"
-msgstr "Añadir tus condiciones al email del pedido"
+msgstr "Añadir tus condiciones al correo electrónico del pedido"
 
 #: includes/class-admin.php:645
-#: includes/class-wizard.php:424
+#: includes/class-wizard.php:423
 msgid "So your customer gets your conditions in writing, which is what the law asks for."
 msgstr "Así tu cliente recibe tus condiciones por escrito, que es lo que pide la ley."
 
@@ -565,9 +573,9 @@ msgid "none"
 msgstr "ninguna"
 
 #: includes/class-admin.php:657
-#: includes/class-wizard.php:416
+#: includes/class-wizard.php:415
 msgid "Add to the first email of each order:"
-msgstr "Añadir al primer email de cada pedido:"
+msgstr "Añadir al primer correo electrónico de cada pedido:"
 
 #. translators: %d: 1 to 4.
 #: includes/class-admin.php:663
@@ -576,24 +584,24 @@ msgid "Page %d"
 msgstr "Página %d"
 
 #: includes/class-admin.php:667
-#: includes/class-wizard.php:420
+#: includes/class-wizard.php:419
 msgid "Withdrawal form"
 msgstr "Formulario de desistimiento"
 
 #: includes/class-admin.php:667
 msgid "The model form from the law, with your shop's name, address and email."
-msgstr "El modelo de formulario de la ley, con el nombre, la dirección y el email de tu tienda."
+msgstr "El modelo de formulario de la ley, con el nombre, la dirección y el correo electrónico de tu tienda."
 
 #: includes/class-admin.php:668
 msgid "Only in the first email of each order"
-msgstr "Solo en el primer email de cada pedido"
+msgstr "Solo en el primer correo electrónico de cada pedido"
 
 #: includes/class-admin.php:676
 msgid "Style of the notes and tabs"
 msgstr "Estilo de las notas y las pestañas"
 
 #: includes/class-admin.php:708
-#: includes/class-wizard.php:500
+#: includes/class-wizard.php:499
 msgid "You can't change these settings."
 msgstr "No tienes permiso para cambiar estos ajustes."
 
@@ -726,7 +734,7 @@ msgstr "Dirección postal"
 
 #: includes/class-catalog.php:114
 msgid "Email or contact web"
-msgstr "Email o web de contacto"
+msgstr "Correo o web de contacto"
 
 #: includes/class-catalog.php:115
 msgid "Responsible person in the EU: name"
@@ -742,7 +750,7 @@ msgstr "Persona responsable en la UE: dirección"
 
 #: includes/class-catalog.php:117
 msgid "Responsible person in the EU: email or web"
-msgstr "Persona responsable en la UE: email o web"
+msgstr "Persona responsable en la UE: correo electrónico o web"
 
 #: includes/class-checkout.php:107
 msgid "purchase conditions"
@@ -1199,7 +1207,7 @@ msgstr "No aplica"
 
 #. translators: 1: territory, 2: IGIC or IPSI.
 #: includes/class-sitecheck.php:127
-#: includes/class-wizard.php:291
+#: includes/class-wizard.php:290
 msgid "the Canary Islands"
 msgstr "Canarias"
 
@@ -1259,7 +1267,7 @@ msgstr "Botón del pedido"
 #: includes/class-sitecheck.php:353
 #, php-format
 msgid "The button says \"%s\"."
-msgstr "El botón dice \"%s\"."
+msgstr "El botón dice «%s»."
 
 #: includes/class-sitecheck.php:362
 msgid "Conditions"
@@ -1301,11 +1309,11 @@ msgstr "Las páginas de privacidad, desistimiento y envíos están publicadas."
 
 #: includes/class-sitecheck.php:391
 msgid "Publish your purchase conditions page first, then it goes in the email."
-msgstr "Publica primero tu página de condiciones de compra y después irá en el email."
+msgstr "Publica primero tu página de condiciones de compra y después irá en el correo electrónico."
 
 #: includes/class-sitecheck.php:393
 msgid "The first order email carries your conditions."
-msgstr "El primer email de cada pedido lleva tus condiciones."
+msgstr "El primer correo electrónico de cada pedido lleva tus condiciones."
 
 #: includes/class-sitecheck.php:395
 msgid "Your customers don't get your conditions in writing."
@@ -1313,7 +1321,7 @@ msgstr "Tus clientes no reciben tus condiciones por escrito."
 
 #: includes/class-sitecheck.php:400
 msgid "Order email"
-msgstr "Email del pedido"
+msgstr "Correo del pedido"
 
 #: includes/class-sitecheck.php:411
 msgid "Link to the ODR platform"
@@ -1472,97 +1480,97 @@ msgstr "Pago y pedido"
 msgid "Your products"
 msgstr "Tus productos"
 
-#: includes/class-wizard.php:261
+#: includes/class-wizard.php:260
 msgid "Steps"
 msgstr "Pasos"
 
-#: includes/class-wizard.php:266
+#: includes/class-wizard.php:265
 msgid "Exit"
 msgstr "Salir"
 
-#: includes/class-wizard.php:274
+#: includes/class-wizard.php:273
 msgid "Your shop, right now"
 msgstr "Tu tienda, ahora mismo"
 
-#: includes/class-wizard.php:274
+#: includes/class-wizard.php:273
 msgid "Your shop on a phone"
 msgstr "Tu tienda en el móvil"
 
 #. translators: 1: step number, 2: number of steps.
-#: includes/class-wizard.php:310
+#: includes/class-wizard.php:309
 #, php-format
 msgid "Step %1$d of %2$d"
 msgstr "Paso %1$d de %2$d"
 
-#: includes/class-wizard.php:344
+#: includes/class-wizard.php:343
 msgid "We turn on WooCommerce taxes and create the VAT rates: standard 21 %, reduced 10 %, super-reduced 4 % and 0 %. Shipments to the Canary Islands, Ceuta and Melilla go without VAT."
 msgstr "Activamos los impuestos de WooCommerce y creamos los tipos de IVA: general 21 %, reducido 10 %, superreducido 4 % y 0 %. Los envíos a Canarias, Ceuta y Melilla van sin IVA."
 
-#: includes/class-wizard.php:346
+#: includes/class-wizard.php:345
 msgid "I enter prices with VAT included"
 msgstr "Introduzco los precios con IVA incluido"
 
-#: includes/class-wizard.php:347
+#: includes/class-wizard.php:346
 msgid "Show prices with VAT in the shop and cart"
 msgstr "Mostrar precios con IVA en la tienda y el carrito"
 
 #. translators: %d: number of tax rates.
-#: includes/class-wizard.php:352
+#: includes/class-wizard.php:351
 #, php-format
 msgid "You already have %d rate for Spain. We won't touch it. Shall we add the missing ones?"
 msgid_plural "You already have %d rates for Spain. We won't touch them. Shall we add the missing ones?"
 msgstr[0] "Ya tienes %d tipo para España. No lo tocamos. ¿Añadimos los que faltan?"
 msgstr[1] "Ya tienes %d tipos para España. No los tocamos. ¿Añadimos los que faltan?"
 
-#: includes/class-wizard.php:358
+#: includes/class-wizard.php:357
 msgid "Add the missing ones"
 msgstr "Añadir los que faltan"
 
-#: includes/class-wizard.php:359
+#: includes/class-wizard.php:358
 msgid "Leave them as they are"
 msgstr "Dejarlos como están"
 
-#: includes/class-wizard.php:364
+#: includes/class-wizard.php:363
 msgid "Nothing is missing."
 msgstr "No falta ninguno."
 
-#: includes/class-wizard.php:371
+#: includes/class-wizard.php:370
 msgid "Your shop isn't in the VAT area, so this step doesn't change your taxes. Set your IGIC or IPSI rates in WooCommerce → Settings → Tax."
 msgstr "Tu tienda no está en la zona de IVA, así que este paso no cambia tus impuestos. Configura tus tipos de IGIC o IPSI en WooCommerce → Ajustes → Impuestos."
 
-#: includes/class-wizard.php:422
+#: includes/class-wizard.php:421
 msgid "You don't have purchase conditions or withdrawal pages yet. The shop check will remind you."
 msgstr "Aún no tienes páginas de condiciones de compra ni de desistimiento. La revisión te lo recordará."
 
-#: includes/class-wizard.php:454
+#: includes/class-wizard.php:453
 msgid "VAT rates for Spain"
 msgstr "Tipos de IVA para España"
 
 #. translators: %s: button text.
-#: includes/class-wizard.php:460
+#: includes/class-wizard.php:459
 #, php-format
 msgid "Button \"%s\""
-msgstr "Botón \"%s\""
+msgstr "Botón «%s»"
 
 #. translators: %s: delivery time.
-#: includes/class-wizard.php:470
+#: includes/class-wizard.php:469
 #, php-format
 msgid "Delivery time: %s"
 msgstr "Plazo de entrega: %s"
 
-#: includes/class-wizard.php:479
+#: includes/class-wizard.php:478
 msgid "Your conditions in the order email"
-msgstr "Tus condiciones en el email del pedido"
+msgstr "Tus condiciones en el correo electrónico del pedido"
 
-#: includes/class-wizard.php:488
+#: includes/class-wizard.php:487
 msgid "Done"
 msgstr "Listo"
 
-#: includes/class-wizard.php:488
+#: includes/class-wizard.php:487
 msgid "Done. Your shop now shows all this."
 msgstr "Listo. Tu tienda ya muestra todo esto."
 
-#: includes/class-wizard.php:492
+#: includes/class-wizard.php:491
 msgid "Go to my products"
 msgstr "Ir a mis productos"
 
@@ -1604,14 +1612,6 @@ msgctxt "block description"
 msgid "Manufacturer, EU responsible person, identification and warnings of the current product."
 msgstr "Fabricante, persona responsable en la UE, identificación y advertencias del producto actual."
 
-#. translators: %s: number of other products or pages.
-#: includes/class-admin.php:385
-#, php-format
-msgid "and %s more"
-msgid_plural "and %s more"
-msgstr[0] "y %s más"
-msgstr[1] "y %s más"
-
 #. translators: %s: plugin name.
 #: includes/class-sitecheck.php
 #, php-format
@@ -1620,7 +1620,7 @@ msgstr "%s está activo. Comprueba que su botón se ve y que tu página de desis
 
 #: facilo-mostrador.php
 msgid "Get your WooCommerce shop ready to sell in Spain: NIF/NIE/CIF at checkout, IVA rates, the online withdrawal button, price per unit, delivery times, product safety, allergens and your conditions in the order email."
-msgstr "Deja tu tienda WooCommerce lista para vender en España: NIF/NIE/CIF en el pago, tipos de IVA, el botón de desistimiento en línea, precio por unidad, plazos de entrega, seguridad del producto, alérgenos y tus condiciones en el email del pedido."
+msgstr "Deja tu tienda WooCommerce lista para vender en España: NIF/NIE/CIF en el pago, tipos de IVA, el botón de desistimiento en línea, precio por unidad, plazos de entrega, seguridad del producto, alérgenos y tus condiciones en el correo electrónico del pedido."
 
 #: includes/class-admin.php
 msgid "Online withdrawal"
@@ -1636,7 +1636,7 @@ msgstr "Tus clientes pueden desistir de un pedido en línea"
 
 #: includes/class-admin.php
 msgid "Adds a page with a short form. The customer gets a receipt by email and you get a record on the order. Nothing is refunded on its own."
-msgstr "Añade una página con un formulario corto. El cliente recibe un acuse por email y a ti te queda registrado en el pedido. No se reembolsa nada automáticamente."
+msgstr "Añade una página con un formulario corto. El cliente recibe un acuse por correo electrónico y a ti te queda registrado en el pedido. No se reembolsa nada automáticamente."
 
 #: includes/class-admin.php
 msgid "Show the link at the foot of every page"
@@ -1678,7 +1678,7 @@ msgstr "El acuse no se ha enviado."
 
 #: includes/class-privacy.php
 msgid "When you withdraw from an order online, we store your name, the order, your email and the date and time with the order, and we email you a receipt."
-msgstr "Cuando desistes de un pedido en línea, guardamos con el pedido tu nombre, el pedido, tu email y la fecha y hora, y te enviamos un acuse de recibo por email."
+msgstr "Cuando desistes de un pedido en línea, guardamos con el pedido tu nombre, el pedido, tu correo electrónico y la fecha y hora, y te enviamos un acuse de recibo por correo electrónico."
 
 #: includes/class-withdrawal.php
 msgid "Withdrawal received"
@@ -1698,11 +1698,11 @@ msgstr "Elige un motivo solo si la ley excluye este producto. Tus clientes lo ve
 
 #: includes/class-sitecheck.php
 msgid "From 25 January 2027, shops that sell online to consumers in Spain must offer an online withdrawal function (consumer law, article 106 bis). Turn on Mostrador's in Settings, Emails."
-msgstr "Desde el 25 de enero de 2027, las tiendas que venden por internet a consumidores en España deben ofrecer una función de desistimiento en línea (ley de consumidores, artículo 106 bis). Activa la de Mostrador en Ajustes, Emails."
+msgstr "Desde el 25 de enero de 2027, las tiendas que venden por internet a consumidores en España deben ofrecer una función de desistimiento en línea (ley de consumidores, artículo 106 bis). Activa la de Mostrador en Ajustes, Correos."
 
 #: includes/class-sitecheck.php
 msgid "The button is on, but your withdrawal page doesn't say where to find it, and Spain asks for that too. Copy the text from Settings, Emails."
-msgstr "El botón está activado, pero tu página de desistimiento no dice dónde encontrarlo, y en España también se pide. Copia el texto de Ajustes, Emails."
+msgstr "El botón está activado, pero tu página de desistimiento no dice dónde encontrarlo, y en España también se pide. Copia el texto de Ajustes, Correos."
 
 #: includes/class-sitecheck.php
 msgid "Customers can withdraw online from any page of your shop."
@@ -1740,21 +1740,21 @@ msgstr "Reserva para una fecha concreta"
 #: includes/class-withdrawal.php
 #, php-format
 msgid "The customer withdrew from this order on %1$s. Receipt address: %2$s. Nothing has been refunded."
-msgstr "El cliente desistió de este pedido el %1$s. Email del acuse: %2$s. No se ha reembolsado nada."
+msgstr "El cliente desistió de este pedido el %1$s. Correo electrónico del acuse: %2$s. No se ha reembolsado nada."
 
 #. translators: %s: date and time.
 #: includes/class-withdrawal.php
 #, php-format
 msgid "Someone sent a withdrawal for this order on %s from an email that isn't the order's. Check who sent it. You have the details by email and in Mostrador, Settings, Emails."
-msgstr "Alguien envió un desistimiento de este pedido el %s desde un email que no es el del pedido. Comprueba quién lo envió. Tienes los datos en tu email y en Mostrador, Ajustes, Emails."
+msgstr "Alguien envió un desistimiento de este pedido el %s desde un correo electrónico que no es el del pedido. Comprueba quién lo envió. Tienes los datos en tu correo electrónico y en Mostrador, Ajustes, Correos."
 
 #: includes/class-withdrawal.php
 msgid "No order matches. Look for it by name or email."
-msgstr "Ningún pedido coincide. Búscalo por nombre o email."
+msgstr "Ningún pedido coincide. Búscalo por nombre o correo electrónico."
 
 #: includes/class-withdrawal.php
 msgid "The email isn't the one on the order. Check who sent it first."
-msgstr "El email no es el del pedido. Comprueba antes quién lo envió."
+msgstr "El correo electrónico no es el del pedido. Comprueba antes quién lo envió."
 
 #: includes/class-withdrawalmail.php
 msgid "The receipt for the customer hasn't gone out. Mostrador will try again, but check your shop's email."
@@ -1834,7 +1834,7 @@ msgstr "Escribe el número de pedido."
 
 #: includes/class-withdrawalform.php
 msgid "Write a valid email address."
-msgstr "Escribe un email válido."
+msgstr "Escribe un correo electrónico válido."
 
 #. translators: %s: the shop's email address.
 #: includes/class-withdrawalform.php
@@ -1852,11 +1852,11 @@ msgstr "Número de pedido"
 
 #: includes/class-withdrawalform.php
 msgid "It is in your order email. To return only part of the order, add which products."
-msgstr "Está en el email de tu pedido. Si solo devuelves una parte, añade qué productos."
+msgstr "Está en el correo electrónico de tu pedido. Si solo devuelves una parte, añade qué productos."
 
 #: includes/class-withdrawalform.php
 msgid "Email for your receipt"
-msgstr "Email para tu acuse de recibo"
+msgstr "Correo electrónico para tu acuse de recibo"
 
 #: includes/class-withdrawalform.php
 msgid "Date and time"
@@ -1922,7 +1922,7 @@ msgstr "Pedido"
 
 #: includes/class-withdrawalmail.php
 msgid "Email"
-msgstr "Email"
+msgstr "Correo electrónico"
 
 #: includes/class-withdrawalmail.php
 msgid "This is the receipt for your withdrawal. Keep it."
@@ -1935,3 +1935,13 @@ msgstr "Lo que nos has enviado:"
 #: includes/class-withdrawalmail.php
 msgid "The shop will write to you about the next steps."
 msgstr "La tienda te escribirá con los siguientes pasos."
+
+#: blocks/withdrawal/block.json
+msgctxt "block description"
+msgid "The form customers use to withdraw from an order."
+msgstr "El formulario con el que tus clientes desisten de un pedido."
+
+#: blocks/withdrawal/block.json
+msgctxt "block title"
+msgid "Withdrawal form"
+msgstr "Formulario de desistimiento"

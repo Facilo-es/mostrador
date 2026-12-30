@@ -5,7 +5,7 @@ Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -64,7 +64,7 @@ Mostrador is a tool: it is not legal or tax advice, and each shop remains respon
 
 = Languages =
 
-In a shop in Spanish, the withdrawal function, the order button, the price notes, the conditions and the withdrawal form show in Spanish from the first minute. The settings screens and the other texts are in English until their translation is ready on WordPress.org.
+The plugin's screens come in Spanish: with WordPress in Spanish, the wizard, the settings, the withdrawal function, its emails and everything your customers see show in Spanish from the first minute. WordPress in Catalan, Galician or Basque shows them in Spanish too, and any other language in English.
 
 = Your data =
 
@@ -137,15 +137,20 @@ Your settings stay unless you tick "Delete all Mostrador data when uninstalling"
 
 == Screenshots ==
 
-1. Product page with price per unit, "IVA incluido" and the delivery time.
-2. Food tab with ingredients and allergens.
-3. Checkout with the NIF field and the order button.
-4. Your conditions in the order email.
-5. The shop check.
-6. Setup wizard, taxes step.
-7. The second step of the withdrawal, with the "Confirmar desistimiento" button.
+1. The withdrawal button: the customer confirms with "Confirmar desistimiento".
+2. Product page with price per unit, "IVA incluido" and the delivery time.
+3. Food tab with ingredients and allergens.
+4. Checkout with the NIF field and the order button.
+5. Your conditions in the order email.
+6. The shop check.
+7. Setup wizard, taxes step.
 
 == Changelog ==
+
+= 1.1.1 =
+* New: the plugin's screens come in Spanish. With WordPress in Spanish, the wizard, the settings and the shop check now show in Spanish too, with nothing to install.
+* Improved: the "Buy Pro" checkout opens in your browser's language.
+* Fixed: after changing whether prices are entered with IVA, products with variations could keep showing the old price and price per unit. They now update straight away.
 
 = 1.1.0 =
 * New: online withdrawal function for shops in Spain ("Desistir del contrato aquí"), with a two-step form, an email receipt with date and time, and a record on the order. Works for guests and customers, and never refunds by itself. Updating shops turn it on in Mostrador > Settings > Emails.
@@ -164,6 +169,9 @@ Your settings stay unless you tick "Delete all Mostrador data when uninstalling"
 * First release.
 
 == Upgrade Notice ==
+
+= 1.1.1 =
+The plugin's screens now come in Spanish, and prices of products with variations update as soon as you change how prices are entered. Your settings stay as they are.
 
 = 1.1.0 =
 Adds the online withdrawal function that shops in Spain need from 25 January 2027. Turn it on in Mostrador > Settings > Emails.

@@ -91,4 +91,4 @@ a.btn:hover,.btn:hover{filter:brightness(.95)}
 @keyframes mfade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.paso{animation:none}.sw input,.sw input::after{transition:none}}
 @media (max-width:1000px){.est{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:600px){.est{grid-template-columns:minmax(0,1fr)}.tel{transform:scale(.85);transform-origin:top center;margin-bottom:-100px}}
+@media (max-width:600px){.est{grid-template-columns:minmax(0,1fr)}.der{overflow-x:clip}.tel{transform:scale(.85);transform-origin:top center;margin-bottom:-100px}}

@@ -138,7 +138,7 @@ class Admin {
 	 * @return string
 	 */
 	public static function pro_url() {
-		return (string) apply_filters( 'mostrador_pro_url', 'https://checkout.freemius.com/plugin/44922/plan/79190/' );
+		return (string) apply_filters( 'mostrador_pro_url', 'https://checkout.freemius.com/plugin/44922/plan/79190/?language=auto' );
 	}
 
 	/**

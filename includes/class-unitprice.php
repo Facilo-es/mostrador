@@ -18,12 +18,27 @@ class UnitPrice {
 	 * Hooks.
 	 */
 	public static function boot() {
+		// Always on: the wizard changes that setting, whether or not unit prices are shown.
+		add_filter( 'woocommerce_get_variation_prices_hash', array( __CLASS__, 'prices_hash' ) );
 		if ( ! Settings::get( 'unit_price' ) ) {
 			return;
 		}
 		add_filter( 'woocommerce_available_variation', array( __CLASS__, 'variation_data' ), 10, 3 );
 		add_filter( 'woocommerce_get_item_data', array( __CLASS__, 'cart_line' ), 10, 2 );
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'script' ) );
+	}
+
+	/**
+	 * WooCommerce caches variation prices without looking at "prices entered with tax", so after
+	 * that setting changes it would keep showing the old ones, and our "from" unit price with them.
+	 *
+	 * @param array $hash What the cached prices depend on.
+	 * @return array
+	 */
+	public static function prices_hash( $hash ) {
+		$hash   = (array) $hash;
+		$hash[] = 'mostrador_incl_' . get_option( 'woocommerce_prices_include_tax' );
+		return $hash;
 	}
 
 	/**

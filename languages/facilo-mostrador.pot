@@ -2,7 +2,7 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Facilo Mostrador for WooCommerce 1.1.0\n"
+"Project-Id-Version: Facilo Mostrador for WooCommerce 1.1.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/facilo-mostrador\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1934,4 +1934,14 @@ msgstr ""
 
 #: includes/class-withdrawalmail.php
 msgid "The shop will write to you about the next steps."
+msgstr ""
+
+#: blocks/withdrawal/block.json
+msgctxt "block description"
+msgid "The form customers use to withdraw from an order."
+msgstr ""
+
+#: blocks/withdrawal/block.json
+msgctxt "block title"
+msgid "Withdrawal form"
 msgstr ""
